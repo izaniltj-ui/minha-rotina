@@ -1,0 +1,4012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Minha Rotina</title>
+  <style>
+    :root {
+      --bg: #FDF8F9;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF2F4;
+      --border: #EFE1E6;
+      --primary: #9E4D64;
+      --primary-dark: #803A4F;
+      --primary-soft: #F8ECF0;
+      --primary-border: #E8CDD6;
+      --success: #4E826B;
+      --success-soft: #F3F9F6;
+      --success-border: #CCE2D7;
+      --danger: #B85050;
+      --danger-soft: #FDF4F5;
+      --danger-border: #EDCFD2;
+      --accent: #B89364;
+      --accent-soft: #FCF8F2;
+      --accent-border: #EFE3D2;
+      --text: #2F2428;
+      --text-muted: #736067;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 10px rgba(128, 58, 79, 0.05);
+      --shadow-md: 0 10px 28px rgba(128, 58, 79, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .error-banner button {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 110px;
+    }
+
+    /* Cabeçalho */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(158, 77, 100, 0.26);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      background: var(--primary-soft);
+      transform: scale(0.96);
+    }
+
+    /* Barra de 4 abas */
+    .tabs-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 8px 4px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(158, 77, 100, 0.24);
+    }
+
+    @media (min-width: 480px) {
+      .tab-btn {
+        font-size: 15px;
+      }
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    .pill-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: #85653B;
+      border-color: var(--accent-border);
+    }
+
+    /* Resumo 3 cards na aba Hoje */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+
+    .summary-card:active {
+      transform: scale(0.97);
+    }
+
+    .summary-card.hoje {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #FFFFFF, var(--primary-soft));
+    }
+
+    .summary-card.concluidas {
+      border-color: var(--success-border);
+      background: linear-gradient(180deg, #FFFFFF, var(--success-soft));
+    }
+
+    .summary-card.atrasadas {
+      border-color: var(--danger-border);
+      background: linear-gradient(180deg, #FFFFFF, var(--danger-soft));
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .summary-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .summary-card.hoje .summary-value { color: var(--primary-dark); }
+    .summary-card.concluidas .summary-value { color: var(--success); }
+    .summary-card.atrasadas .summary-value { color: var(--danger); }
+
+    /* Botão Notas na aba Hoje */
+    .notes-quick-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #FFFFFF, var(--accent-soft));
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+
+    .notes-quick-btn:active {
+      transform: scale(0.985);
+    }
+
+    .notes-quick-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .notes-quick-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #F4ECDF;
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notes-quick-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .notes-quick-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Seções da tela Hoje */
+    .home-section {
+      margin-bottom: 18px;
+    }
+
+    .home-date-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 10px;
+      margin: 10px 0 8px;
+    }
+
+    /* Inputs e Botões */
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FCF9FA;
+      color: var(--text);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(158, 77, 100, 0.14);
+    }
+
+    .textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .form-row.stack-xs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { min-height: 42px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(158, 77, 100, 0.22);
+    }
+
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--primary-border); }
+    .btn-ghost { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* Itens de lista */
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .item-card.done {
+      opacity: 0.72;
+      background: #FAF7F8;
+    }
+
+    .item-card.done .item-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-card.tp-card {
+      background: linear-gradient(180deg, #FFFFFF, var(--accent-soft));
+      border-color: var(--accent-border);
+    }
+
+    .check-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-border);
+      background: #FFFFFF;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-circle.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .item-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-cat { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
+    .badge-high { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .badge-med { background: var(--accent-soft); color: #85653B; border-color: var(--accent-border); }
+    .badge-low { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge-rep { background: #F5EFF9; color: #6E4A82; border-color: #DFCEE8; }
+
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn.del {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Sub-abas Tarefas */
+    .subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    /* Sub-abas Teocrático (scroll horizontal suave em telas estreitas) */
+    .teo-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .teo-tab-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .teo-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+    }
+
+    .teo-panel { display: none; }
+    .teo-panel.active { display: block; }
+
+    /* Chips e Compras */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+    }
+
+    .catalog-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .catalog-chip {
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: #FCF9FA;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .catalog-chip.in-list {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .sector-group { margin-bottom: 14px; }
+
+    .sector-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: #FFFFFF;
+    }
+
+    .shop-row.picked {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .shop-row.picked .shop-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .shop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shop-name { font-size: 16px; font-weight: 600; word-break: break-word; }
+    .shop-sub { font-size: 13px; color: var(--text-muted); }
+
+    .weekday-toggles {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .wd-toggle {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .wd-toggle.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+    }
+
+    /* Teocrático metas */
+    .goal-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .goal-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .goal-nums { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+
+    .progress-track { width: 100%; height: 12px; border-radius: var(--radius-full); background: #EADAE0; overflow: hidden; margin: 6px 0; }
+    .progress-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+    .progress-fill.done { background: var(--success); }
+
+    .goal-sub { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    .month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .month-label { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--primary-dark); text-transform: capitalize; text-align: center; }
+
+    .nav-arrow {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: #FCF9FA;
+    }
+
+    .log-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .schedule-day-block {
+      background: #FCF9FA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .schedule-day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .schedule-day-name { font-weight: 700; color: var(--primary-dark); font-size: 15px; }
+
+    .schedule-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .note-card {
+      background: linear-gradient(180deg, #FFFFFF, var(--accent-soft));
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Ciclo */
+    .cycle-hero {
+      background: linear-gradient(135deg, var(--primary-soft), #FFFFFF);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cycle-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .cycle-day-num { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--primary-dark); line-height: 1.15; }
+    .cycle-blur { filter: blur(6px); user-select: none; }
+
+    .cycle-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .cycle-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 6px; text-align: center; }
+    .cycle-stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .cycle-stat-val { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #FCF7F8;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cal-cell.empty { background: transparent; pointer-events: none; }
+    .cal-cell.today { box-shadow: inset 0 0 0 2px var(--primary); }
+    .cal-cell.period { background: var(--primary); color: #FFFFFF; border-color: var(--primary-dark); }
+    .cal-cell.period-pred { background: var(--primary-soft); border: 2px dashed var(--primary); color: var(--primary-dark); }
+    .cal-cell.fertile { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    .cal-dots { display: flex; gap: 3px; position: absolute; bottom: 4px; }
+    .dot-ovul { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .dot-symp { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
+    .cal-cell.period .dot-symp { background: #FFFFFF; }
+
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 5px; display: inline-block; }
+    .swatch.period { background: var(--primary); }
+    .swatch.pred { background: var(--primary-soft); border: 2px dashed var(--primary); }
+    .swatch.fertile { background: var(--success-soft); border: 1px solid var(--success-border); }
+    .swatch.ovul { background: var(--accent); border-radius: 50%; width: 10px; height: 10px; }
+    .swatch.symp { background: var(--text-muted); border-radius: 50%; width: 8px; height: 8px; }
+
+    .flow-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .flow-btn { min-height: 46px; border-radius: 12px; border: 1px solid var(--border); background: #FCF7F8; color: var(--text-muted); font-size: 13px; font-weight: 700; }
+    .flow-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary-dark); }
+
+    .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .symptom-chip { min-height: 40px; padding: 6px 13px; border-radius: var(--radius-full); border: 1px solid var(--border); background: #FCF7F8; color: var(--text); font-size: 14px; font-weight: 600; }
+    .symptom-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    .disclaimer-box {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Botão Flutuante + */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      z-index: 40;
+    }
+
+    .fab:active { transform: scale(0.94); }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 40, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .modal-title { font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--primary-dark); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* Modal Bloco de Notas */
+    .notes-modal-backdrop { padding: 0; }
+    @media (min-width: 600px) {
+      .notes-modal-backdrop { padding: 18px; align-items: center; }
+    }
+
+    .notes-modal-box {
+      width: 100%;
+      height: 100%;
+      max-height: 100vh;
+      max-width: 100%;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    @media (min-width: 600px) {
+      .notes-modal-box {
+        max-width: 640px;
+        height: 86vh;
+        max-height: 780px;
+        border-radius: 24px;
+        padding: 20px;
+      }
+    }
+
+    .notes-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-shrink: 0; }
+    .notes-list-scroll { flex: 1; overflow-y: auto; padding-bottom: 20px; }
+
+    .note-list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-open-area { flex: 1; min-width: 0; text-align: left; }
+    .note-card-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 3px; word-break: break-word; }
+    .note-card-preview { font-size: 14px; color: var(--text-muted); word-break: break-word; line-height: 1.4; }
+    .note-card-date { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    .note-editor-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .note-editor-title {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      padding: 12px 14px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .note-editor-area {
+      flex: 1;
+      width: 100%;
+      min-height: 45vh;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFDFB;
+      padding: 16px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--text);
+      resize: none;
+    }
+
+    .note-saved-badge { font-size: 13px; font-weight: 700; color: var(--success); white-space: nowrap; }
+
+    /* Backup */
+    .backup-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 440px) { .backup-actions { grid-template-columns: 1fr; } }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 10px 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Toast + Desfazer */
+    .toast-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #2F2428;
+      color: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    .toast-msg { font-size: 15px; font-weight: 600; flex: 1; }
+    .toast-undo-btn {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+
+    .toast-progress { height: 3px; width: 100%; background: rgba(255, 255, 255, 0.2); }
+    .toast-progress-fill { height: 100%; width: 100%; background: var(--accent); transform-origin: left center; }
+  </style>
+</head>
+<body>
+  <!-- Banner discreto apenas se ocorrer exceção real -->
+  <div id="errorBanner" class="error-banner hidden" role="alert">
+    <span id="errorBannerText">Erro inesperado.</span>
+    <button type="button" data-action="reload-app">Recarregar</button>
+  </div>
+
+  <div class="app-container">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div id="appTitleDisplay" class="brand-title">Minha Rotina</div>
+          <div class="brand-status"><span class="status-dot"></span> Salvo neste dispositivo</div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-action="open-settings" aria-label="Configurações e Backup">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.41 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 4 Abas Principais -->
+    <nav class="tabs-bar" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="hoje">Hoje</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="tarefas">Tarefas</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="teocratico">Teocrático</button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="ciclo">Ciclo</button>
+    </nav>
+
+    <!-- ================================================================
+         ABA 1: HOJE (Limpa e reservada — sem filtros e sem dados do Ciclo)
+         ================================================================ -->
+    <section id="tab-hoje" class="tab-panel active">
+      <div class="summary-grid">
+        <button type="button" class="summary-card hoje" data-action="summary-hoje">
+          <div class="summary-label">Hoje</div>
+          <div id="sumToday" class="summary-value">0</div>
+        </button>
+        <button type="button" class="summary-card concluidas" data-action="summary-concluidas">
+          <div class="summary-label">Concluídas</div>
+          <div id="sumDone" class="summary-value">0</div>
+        </button>
+        <button type="button" class="summary-card atrasadas" data-action="summary-atrasadas">
+          <div class="summary-label">Atrasadas</div>
+          <div id="sumLate" class="summary-value">0</div>
+        </button>
+      </div>
+
+      <!-- Botão destacado Notas -->
+      <button type="button" class="notes-quick-btn" data-action="open-notes">
+        <div class="notes-quick-left">
+          <div class="notes-quick-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="notes-quick-title">Notas</div>
+            <div class="notes-quick-sub">Bloco de notas rápido</div>
+          </div>
+        </div>
+        <span id="notesCountBadge" class="pill pill-accent">0 notas</span>
+      </button>
+
+      <!-- Seção Hoje -->
+      <div id="homeTodaySection" class="home-section">
+        <div class="card-header" style="padding:0 4px;">
+          <div id="homeTodayHeading" class="card-title">Hoje</div>
+          <span id="homeTodayCount" class="pill">0 itens</span>
+        </div>
+        <div id="homeTodayList"></div>
+      </div>
+
+      <!-- Seção Amanhã (condicional) -->
+      <div id="homeTomorrowSection" class="home-section hidden">
+        <div class="card-header" style="padding:0 4px;">
+          <div id="homeTomorrowHeading" class="card-title">Amanhã</div>
+          <span id="homeTomorrowCount" class="pill">0 itens</span>
+        </div>
+        <div id="homeTomorrowList"></div>
+      </div>
+
+      <!-- Seção Próximos dias (condicional) -->
+      <div id="homeUpcomingSection" class="home-section hidden">
+        <div class="card-header" style="padding:0 4px;">
+          <div class="card-title">Próximos dias</div>
+          <span id="homeUpcomingCount" class="pill">0 itens</span>
+        </div>
+        <div id="homeUpcomingList"></div>
+        <button type="button" id="btnToggleUpcoming" class="btn btn-soft btn-block hidden" data-action="toggle-upcoming" style="margin-top:8px;">Ver todos</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABA 2: TAREFAS
+         ================================================================ -->
+    <section id="tab-tarefas" class="tab-panel">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-action="switch-subtab" data-subtab="todas">Todas as Tarefas</button>
+        <button type="button" class="subtab-btn" data-action="switch-subtab" data-subtab="compras">
+          Compras <span id="shopBadge" class="pill">0</span>
+        </button>
+      </div>
+
+      <div id="subtab-todas" class="subpanel active">
+        <div class="card">
+          <div class="form-group" style="margin-bottom:10px;">
+            <input id="tasksSearch" type="search" class="input" placeholder="Buscar tarefa ou observação..." />
+          </div>
+          <div class="form-row stack-xs" style="margin-bottom:10px;">
+            <select id="tasksCat" class="select" aria-label="Filtrar categoria">
+              <option value="Todas">Categoria: Todas</option>
+              <option value="Pessoal">Pessoal</option>
+              <option value="Casa">Casa</option>
+              <option value="Compras">Compras</option>
+              <option value="Contas">Contas</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Teocrático">Teocrático</option>
+              <option value="Outros">Outros</option>
+            </select>
+            <select id="tasksStatus" class="select" aria-label="Filtrar status">
+              <option value="Todas">Status: Todas</option>
+              <option value="Pendentes">Pendentes</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Atrasadas">Atrasadas</option>
+              <option value="Concluídas">Concluídas</option>
+            </select>
+          </div>
+          <div class="form-row stack-xs" style="margin-bottom:12px;">
+            <select id="tasksPriority" class="select" aria-label="Filtrar prioridade">
+              <option value="Todas">Prioridade: Todas</option>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+            <button type="button" id="btnClearTaskFilters" class="btn btn-ghost hidden" data-action="clear-task-filters">Limpar filtros</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" data-action="open-task-new">+ Nova Tarefa</button>
+        </div>
+        <div id="allTasksList"></div>
+      </div>
+
+      <div id="subtab-compras" class="subpanel">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">Catálogo de Compras</div>
+          <div class="form-row stack-xs" style="margin-bottom:10px;">
+            <input id="catalogSearch" type="search" class="input" placeholder="Pesquisar item (ex.: arroz)..." />
+            <input id="shopQty" type="text" class="input" placeholder="Qtd. opcional (ex.: 2 pct)" />
+          </div>
+          <div class="form-row stack-xs" style="margin-bottom:10px;">
+            <select id="shopNewSector" class="select" aria-label="Setor do mercado"></select>
+            <button type="button" id="btnAddNewCatalog" class="btn btn-soft hidden" data-action="add-new-catalog">+ Cadastrar item</button>
+          </div>
+          <div id="sectorFilterChips" class="chips-scroll"></div>
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Lista Ativa (Falta comprar)</div>
+            <span id="activeShopCount" class="pill">0 itens</span>
+          </div>
+          <div id="activeShopList"></div>
+
+          <details style="margin-top:10px;">
+            <summary>
+              <span>Itens já pegos</span>
+              <span id="pickedShopCount" class="pill pill-success">0</span>
+            </summary>
+            <div id="pickedShopList" style="margin-top:8px;"></div>
+          </details>
+
+          <div style="display:grid;gap:10px;margin-top:14px;">
+            <button type="button" class="btn btn-soft btn-block" data-action="whatsapp-shop">
+              Enviar lista no WhatsApp
+            </button>
+            <button type="button" class="btn btn-success btn-block" data-action="finish-shop">
+              Finalizar Compra e Concluir Tarefa
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABA 3: TEOCRÁTICO (com sub-abas limpas, SEM cronômetro)
+         ================================================================ -->
+    <section id="tab-teocratico" class="tab-panel">
+      <div class="teo-tabs" role="tablist" aria-label="Seções Teocrático">
+        <button type="button" class="teo-tab-btn active" data-action="switch-teo-tab" data-teotab="horas">Horas</button>
+        <button type="button" class="teo-tab-btn" data-action="switch-teo-tab" data-teotab="semana">Semana</button>
+        <button type="button" class="teo-tab-btn" data-action="switch-teo-tab" data-teotab="estudos">Estudos</button>
+        <button type="button" class="teo-tab-btn" data-action="switch-teo-tab" data-teotab="revisitas">Revisitas</button>
+        <button type="button" class="teo-tab-btn" data-action="switch-teo-tab" data-teotab="tp">Test. Público</button>
+      </div>
+
+      <!-- Horas e Metas -->
+      <div id="teo-horas" class="teo-panel active">
+        <div class="card">
+          <div class="month-nav">
+            <button type="button" class="nav-arrow" data-action="hours-month-prev" aria-label="Mês anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="hoursMonthLabel" class="month-label">Dezembro</span>
+            <button type="button" class="nav-arrow" data-action="hours-month-next" aria-label="Próximo mês">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="goal-box">
+            <div class="goal-top">
+              <span class="goal-title">Meta Semanal (seg a dom)</span>
+              <span id="weekGoalNums" class="goal-nums">0h00 / 12h30</span>
+            </div>
+            <div class="progress-track"><div id="weekProgressFill" class="progress-fill" style="width:0%"></div></div>
+            <div class="goal-sub">
+              <span id="weekGoalPct">0%</span>
+              <span id="weekGoalLeft">Faltam 12h30</span>
+            </div>
+          </div>
+
+          <div class="goal-box">
+            <div class="goal-top">
+              <span class="goal-title">Meta Mensal</span>
+              <span id="monthGoalNums" class="goal-nums">0h00 / 50h00</span>
+            </div>
+            <div class="progress-track"><div id="monthProgressFill" class="progress-fill" style="width:0%"></div></div>
+            <div class="goal-sub">
+              <span id="monthGoalPct">0%</span>
+              <span id="monthGoalLeft">Faltam 50h00</span>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:8px;margin-bottom:14px;">
+            <button type="button" class="btn btn-primary btn-block" data-action="open-hours-new">+ Registrar Horas</button>
+            <button type="button" class="btn btn-soft btn-block" data-action="copy-report">Copiar relatório</button>
+          </div>
+
+          <div id="hoursLogList"></div>
+        </div>
+      </div>
+
+      <!-- Programação da Semana -->
+      <div id="teo-semana" class="teo-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Programação da Semana</div>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-sched-new">+ Adicionar</button>
+          </div>
+          <div id="scheduleContainer"></div>
+        </div>
+      </div>
+
+      <!-- Estudos Bíblicos -->
+      <div id="teo-estudos" class="teo-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Estudos Bíblicos</div>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-study-new">+ Registrar Estudo</button>
+          </div>
+          <div id="studiesList"></div>
+        </div>
+      </div>
+
+      <!-- Revisitas -->
+      <div id="teo-revisitas" class="teo-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Revisitas (Notas)</div>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-revisit-new">+ Nova Revisita</button>
+          </div>
+          <input id="revisitSearch" type="search" class="input" placeholder="Buscar revisita ou assunto..." style="margin-bottom:12px;" />
+          <div id="revisitsList"></div>
+        </div>
+      </div>
+
+      <!-- Testemunho Público -->
+      <div id="teo-tp" class="teo-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Testemunho Público</div>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-tp-new">+ Agendar Testemunho Público</button>
+          </div>
+          <div id="tpList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABA 4: CICLO (100% exclusivo e reservado)
+         ================================================================ -->
+    <section id="tab-ciclo" class="tab-panel">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;">
+        <div>
+          <div class="card-title" style="font-size:20px;">Meu Ciclo</div>
+          <div id="cyclePrivacyStatusText" style="font-size:13px;color:var(--text-muted);">Dados visíveis</div>
+        </div>
+        <button type="button" class="icon-btn" data-action="toggle-privacy" aria-label="Modo Privacidade">
+          <span id="cycleEyeIcon"></span>
+        </button>
+      </div>
+
+      <div id="cycleSensitiveArea">
+        <div class="cycle-hero">
+          <div class="cycle-hero-top">
+            <div>
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Resumo do Ciclo</div>
+              <div id="cycleDayDisplay" class="cycle-day-num">Sem registros</div>
+            </div>
+            <span id="cyclePhaseBadge" class="pill">Inicie seu registro</span>
+          </div>
+          <div id="cycleNextPredText" style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">
+            Toque no botão abaixo para registrar o primeiro dia da sua menstruação.
+          </div>
+          <button type="button" class="btn btn-primary btn-block" data-action="open-cycle-today">
+            + Registrar Menstruação / Sintomas
+          </button>
+          <div class="cycle-stats-grid">
+            <div class="cycle-stat">
+              <div class="cycle-stat-label">Ciclo médio</div>
+              <div id="statAvgCycle" class="cycle-stat-val">28 dias</div>
+            </div>
+            <div class="cycle-stat">
+              <div class="cycle-stat-label">Menstruação</div>
+              <div id="statAvgPeriod" class="cycle-stat-val">5 dias</div>
+            </div>
+            <div class="cycle-stat">
+              <div class="cycle-stat-label">Próxima</div>
+              <div id="statNextDate" class="cycle-stat-val">--/--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="month-nav">
+            <button type="button" class="nav-arrow" data-action="cycle-month-prev" aria-label="Mês anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="cycleMonthLabel" class="month-label">Mês</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" data-action="cycle-month-today">Hoje</button>
+              <button type="button" class="nav-arrow" data-action="cycle-month-next" aria-label="Próximo mês">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div id="cycleCalGrid" class="cal-grid"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="swatch period"></span> Menstruação</span>
+            <span class="legend-item"><span class="swatch pred"></span> Previsão</span>
+            <span class="legend-item"><span class="swatch fertile"></span> Janela fértil</span>
+            <span class="legend-item"><span class="swatch ovul"></span> Ovulação</span>
+            <span class="legend-item"><span class="swatch symp"></span> Sintomas/nota</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Histórico de Ciclos</div>
+            <span id="cycleHistoryCount" class="pill">0 ciclos</span>
+          </div>
+          <div id="cycleHistoryList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        As previsões são estimativas baseadas na média informada e nos seus registros, e não substituem acompanhamento médico.
+      </div>
+    </section>
+  </div>
+
+  <!-- Botão Flutuante + (visível em Hoje e Tarefas) -->
+  <button type="button" id="fabBtn" class="fab" data-action="open-task-new" aria-label="Nova Tarefa">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+
+  <!-- ==================================================================
+       MODAIS
+       ================================================================== -->
+
+  <!-- Modal Bloco de Notas (SEM categoria) -->
+  <div id="modalNotes" class="modal-backdrop notes-modal-backdrop">
+    <div class="modal-box notes-modal-box">
+      <div id="notesListView" style="display:flex;flex-direction:column;height:100%;min-height:0;">
+        <div class="notes-top-bar">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="modalNotes">← Voltar</button>
+          <div class="modal-title" style="flex:1;text-align:center;">Notas</div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="new-note">+ Nova Nota</button>
+        </div>
+        <input id="notesSearch" type="search" class="input" placeholder="Buscar nas notas..." style="margin-bottom:12px;flex-shrink:0;" />
+        <div id="notesListContainer" class="notes-list-scroll"></div>
+      </div>
+
+      <div id="notesEditorView" class="note-editor-wrap hidden">
+        <div class="notes-top-bar">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="back-notes-list">← Voltar</button>
+          <span id="noteSavedStatus" class="note-saved-badge">Salvo</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-current-note">Salvar</button>
+            <button type="button" id="btnDeleteCurrentNote" class="mini-btn del hidden" data-action="delete-current-note" aria-label="Excluir nota">✕</button>
+          </div>
+        </div>
+        <input id="noteTitleInput" type="text" class="note-editor-title" placeholder="Título (opcional)" />
+        <textarea id="noteContentInput" class="note-editor-area" placeholder="Escreva sua nota aqui..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nova / Editar Tarefa -->
+  <div id="modalTask" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTaskTitle" class="modal-title">Nova Tarefa</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalTask" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formTask">
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label class="form-label" for="taskTitle">Título *</label>
+          <input id="taskTitle" type="text" class="input" required placeholder="Ex.: Pagar conta de luz" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="taskNote">Observação (opcional)</label>
+          <textarea id="taskNote" class="textarea" placeholder="Detalhes opcionais..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="taskDate">Data *</label>
+            <input id="taskDate" type="date" class="input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="taskTime">Horário (opc.)</label>
+            <input id="taskTime" type="time" class="input" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="taskCategory">Categoria</label>
+            <select id="taskCategory" class="select">
+              <option value="Pessoal">Pessoal</option>
+              <option value="Casa">Casa</option>
+              <option value="Compras">Compras</option>
+              <option value="Contas">Contas</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Teocrático">Teocrático</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="taskPriority">Prioridade</label>
+            <select id="taskPriority" class="select">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="taskStatus">Status</label>
+          <select id="taskStatus" class="select">
+            <option value="Pendente">Pendente</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="taskRepeat">Recorrência</label>
+          <select id="taskRepeat" class="select">
+            <option value="none">Não repetir</option>
+            <option value="daily">Todos os dias</option>
+            <option value="weekdays">Dias úteis (seg-sex)</option>
+            <option value="weekly">Semanal</option>
+            <option value="monthly">Mensal</option>
+            <option value="custom">Dias específicos</option>
+          </select>
+          <div id="customDaysWrap" class="hidden">
+            <div id="weekdayToggles" class="weekday-toggles">
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="1">Seg</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="2">Ter</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="3">Qua</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="4">Qui</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="5">Sex</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="6">Sáb</button>
+              <button type="button" class="wd-toggle" data-action="toggle-weekday" data-wd="0">Dom</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalTask">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Horas -->
+  <div id="modalHours" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalHoursTitle" class="modal-title">Registrar Horas</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalHours" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formHours">
+        <input type="hidden" id="hoursId" />
+        <div class="form-group">
+          <label class="form-label" for="hoursDate">Data *</label>
+          <input id="hoursDate" type="date" class="input" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hoursH">Horas</label>
+            <input id="hoursH" type="number" min="0" max="24" class="input" value="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hoursM">Minutos</label>
+            <input id="hoursM" type="number" min="0" max="59" class="input" value="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hoursNote">Observação (opc.)</label>
+          <input id="hoursNote" type="text" class="input" placeholder="Ex.: Campo da manhã" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalHours">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Programação Semanal -->
+  <div id="modalSchedule" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalScheduleTitle" class="modal-title">Atividade da Semana</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalSchedule" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formSchedule">
+        <input type="hidden" id="schedId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="schedDay">Dia *</label>
+            <select id="schedDay" class="select">
+              <option value="seg">Segunda</option>
+              <option value="ter">Terça</option>
+              <option value="qua">Quarta</option>
+              <option value="qui">Quinta</option>
+              <option value="sex">Sexta</option>
+              <option value="sab">Sábado</option>
+              <option value="dom">Domingo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="schedTime">Horário (opc.)</label>
+            <input id="schedTime" type="time" class="input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="schedText">Descrição *</label>
+          <input id="schedText" type="text" class="input" required placeholder="Ex.: Campo pela manhã" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalSchedule">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Estudo Bíblico -->
+  <div id="modalStudy" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalStudyTitle" class="modal-title">Estudo Bíblico</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalStudy" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formStudy">
+        <input type="hidden" id="studyId" />
+        <div class="form-group">
+          <label class="form-label" for="studyName">Nome da pessoa *</label>
+          <input id="studyName" type="text" class="input" required placeholder="Ex.: Maria" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studyPub">Publicação *</label>
+          <input id="studyPub" type="text" class="input" required placeholder="Ex.: Seja Feliz para Sempre!" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="studyChapter">Capítulo / Lição *</label>
+            <input id="studyChapter" type="text" class="input" required placeholder="Ex.: Lição 5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="studyPage">Página (opc.)</label>
+            <input id="studyPage" type="text" class="input" placeholder="Ex.: pág. 22" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studyNote">Observação (opc.)</label>
+          <input id="studyNote" type="text" class="input" placeholder="Ex.: Toda terça às 15h" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalStudy">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Revisita -->
+  <div id="modalRevisit" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalRevisitTitle" class="modal-title">Nova Revisita</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalRevisit" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formRevisit">
+        <input type="hidden" id="revisitId" />
+        <div class="form-group">
+          <label class="form-label" for="revisitName">Nome ou local *</label>
+          <input id="revisitName" type="text" class="input" required placeholder="Ex.: Ana — casa verde" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="revisitDate">Data *</label>
+          <input id="revisitDate" type="date" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="revisitNote">Assunto / nota *</label>
+          <textarea id="revisitNote" class="textarea" required placeholder="Interesse demonstrado e quando retornar..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalRevisit">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Testemunho Público -->
+  <div id="modalTp" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTpTitle" class="modal-title">Testemunho Público</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalTp" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formTp">
+        <input type="hidden" id="tpId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="tpDate">Data *</label>
+            <input id="tpDate" type="date" class="input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpTime">Horário (opc.)</label>
+            <input id="tpTime" type="time" class="input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tpPartner">Com quem combinou *</label>
+          <input id="tpPartner" type="text" class="input" required placeholder="Ex.: Beatriz" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tpPlace">Local / Ponto (opc.)</label>
+          <input id="tpPlace" type="text" class="input" placeholder="Ex.: Praça central" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="tpShowInHoje" checked />
+            <span style="font-size:15px;font-weight:600;">Mostrar também em Hoje</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalTp">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Registro do Ciclo -->
+  <div id="modalCycle" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">Registro do Dia</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalCycle" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formCycle">
+        <div class="form-group">
+          <label class="form-label" for="cycleDate">Data *</label>
+          <input id="cycleDate" type="date" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fluxo</label>
+          <input type="hidden" id="cycleFlow" value="Nenhum" />
+          <div class="flow-selector">
+            <button type="button" class="flow-btn active" data-action="set-flow" data-flow="Nenhum">Nenhum</button>
+            <button type="button" class="flow-btn" data-action="set-flow" data-flow="Leve">Leve</button>
+            <button type="button" class="flow-btn" data-action="set-flow" data-flow="Moderado">Moderado</button>
+            <button type="button" class="flow-btn" data-action="set-flow" data-flow="Intenso">Intenso</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sintomas</label>
+          <div id="symptomsGrid" class="symptoms-grid"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cycleNote">Observações (opc.)</label>
+          <textarea id="cycleNote" class="textarea" placeholder="Anotações deste dia..."></textarea>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button type="button" id="btnDeleteCycleEntry" class="btn btn-danger-soft btn-sm hidden" data-action="delete-cycle-entry">Limpar dia</button>
+          <div style="display:flex;gap:10px;margin-left:auto;">
+            <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalCycle">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Texto Copiável -->
+  <div id="modalCopyText" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalCopyTitle" class="modal-title">Texto pronto</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalCopyText" aria-label="Fechar">✕</button>
+      </div>
+      <p id="modalCopyHint" class="section-subtitle"></p>
+      <div class="form-group">
+        <textarea id="modalCopyArea" class="textarea" style="min-height:170px;" readonly></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalCopyText">Fechar</button>
+        <button type="button" class="btn btn-primary" data-action="copy-modal-area">Copiar texto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Configurações e Backup -->
+  <div id="modalSettings" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">Configurações e Backup</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="modalSettings" aria-label="Fechar">✕</button>
+      </div>
+      <form id="formSettings">
+        <div class="form-group">
+          <label class="form-label" for="setAppTitle">Título do aplicativo</label>
+          <input id="setAppTitle" type="text" class="input" required />
+        </div>
+        <div class="form-label">Meta semanal (horas e minutos)</div>
+        <div class="form-row">
+          <div class="form-group"><input id="setWeekH" type="number" min="0" max="168" class="input" required /></div>
+          <div class="form-group"><input id="setWeekM" type="number" min="0" max="59" class="input" required /></div>
+        </div>
+        <div class="form-label">Meta mensal (horas e minutos)</div>
+        <div class="form-row">
+          <div class="form-group"><input id="setMonthH" type="number" min="0" max="400" class="input" required /></div>
+          <div class="form-group"><input id="setMonthM" type="number" min="0" max="59" class="input" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="setCycleLen">Ciclo médio (dias)</label>
+            <input id="setCycleLen" type="number" min="15" max="60" class="input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setPeriodLen">Menstruação (dias)</label>
+            <input id="setPeriodLen" type="number" min="1" max="15" class="input" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="modalSettings">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+        </div>
+      </form>
+
+      <div class="backup-section">
+        <div class="card-title" style="font-size:18px;margin-bottom:6px;">Backup Completo</div>
+        <p class="section-subtitle">Salve uma cópia de segurança dos seus dados para não perder nada se trocar de aparelho ou limpar o navegador.</p>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-soft btn-sm" data-action="download-backup">Baixar arquivo (.json)</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="copy-backup">Copiar texto de backup</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="backupFileInput">Restaurar backup (arquivo .json)</label>
+          <input id="backupFileInput" type="file" accept=".json,application/json" class="input" style="padding:10px;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="backupTextArea">Ou cole o texto JSON do backup</label>
+          <textarea id="backupTextArea" class="textarea" placeholder="Cole o texto JSON aqui..."></textarea>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" data-action="restore-backup">Restaurar backup</button>
+        <div id="backupFeedback" style="font-size:14px;margin-top:8px;font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Global Desfazer -->
+  <div id="toastBar" class="toast-bar" role="status" aria-live="polite">
+    <div class="toast-content">
+      <span id="toastMsg" class="toast-msg"></span>
+      <button type="button" id="toastUndoBtn" class="toast-undo-btn hidden" data-action="undo-last">Desfazer</button>
+    </div>
+    <div class="toast-progress"><div id="toastProgressFill" class="toast-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Banner de erro global caso ocorra exceção real */
+      window.onerror = function (message) {
+        var bar = document.getElementById("errorBanner");
+        var txt = document.getElementById("errorBannerText");
+        if (bar && txt) {
+          txt.textContent = "Erro: " + String(message || "falha inesperada");
+          bar.classList.remove("hidden");
+        }
+        return false;
+      };
+
+      var STORAGE_KEY = "minha_rotina_state";
+      var LEGACY_KEYS = ["minha_rotina_v4", "minha_rotina_v3", "minha_rotina_v2", "minha_rotina_v1", "minha_rotina_state"];
+      var memoryStore = {};
+
+      var MARKET_SECTORS = [
+        "Hortifrúti",
+        "Frios e Laticínios",
+        "Carnes",
+        "Despensa",
+        "Padaria",
+        "Bebidas",
+        "Limpeza",
+        "Higiene",
+        "Outros"
+      ];
+
+      var DEFAULT_CATALOG = [
+        { name: "Arroz", sector: "Despensa" },
+        { name: "Feijão", sector: "Despensa" },
+        { name: "Macarrão", sector: "Despensa" },
+        { name: "Óleo", sector: "Despensa" },
+        { name: "Açúcar", sector: "Despensa" },
+        { name: "Sal", sector: "Despensa" },
+        { name: "Café", sector: "Despensa" },
+        { name: "Farinha", sector: "Despensa" },
+        { name: "Leite", sector: "Frios e Laticínios" },
+        { name: "Manteiga", sector: "Frios e Laticínios" },
+        { name: "Queijo", sector: "Frios e Laticínios" },
+        { name: "Presunto", sector: "Frios e Laticínios" },
+        { name: "Ovos", sector: "Frios e Laticínios" },
+        { name: "Iogurte", sector: "Frios e Laticínios" },
+        { name: "Frango", sector: "Carnes" },
+        { name: "Carne bovina", sector: "Carnes" },
+        { name: "Alface", sector: "Hortifrúti" },
+        { name: "Tomate", sector: "Hortifrúti" },
+        { name: "Cebola", sector: "Hortifrúti" },
+        { name: "Alho", sector: "Hortifrúti" },
+        { name: "Batata", sector: "Hortifrúti" },
+        { name: "Cenoura", sector: "Hortifrúti" },
+        { name: "Banana", sector: "Hortifrúti" },
+        { name: "Maçã", sector: "Hortifrúti" },
+        { name: "Laranja", sector: "Hortifrúti" },
+        { name: "Pão francês", sector: "Padaria" },
+        { name: "Detergente", sector: "Limpeza" },
+        { name: "Sabão em pó", sector: "Limpeza" },
+        { name: "Amaciante", sector: "Limpeza" },
+        { name: "Desinfetante", sector: "Limpeza" },
+        { name: "Papel higiênico", sector: "Higiene" },
+        { name: "Creme dental", sector: "Higiene" }
+      ];
+
+      var WEEK_DAYS = [
+        { key: "seg", label: "Segunda-feira" },
+        { key: "ter", label: "Terça-feira" },
+        { key: "qua", label: "Quarta-feira" },
+        { key: "qui", label: "Quinta-feira" },
+        { key: "sex", label: "Sexta-feira" },
+        { key: "sab", label: "Sábado" },
+        { key: "dom", label: "Domingo" }
+      ];
+
+      var WD_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+      var SYMPTOMS_OPTIONS = [
+        "Cólica", "Dor de cabeça", "Inchaço", "Cansaço", "Sensibilidade",
+        "Humor alterado", "Acne", "Enjoo", "Lombar", "Disposição"
+      ];
+
+      var EYE_OPEN_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+      var EYE_OFF_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+      /* Utilitários */
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        var s = String(str === null || str === undefined ? "" : str);
+        return s.replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function monthISO(d) {
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+      }
+
+      function parseLocalISO(iso) {
+        var p = String(iso || todayISO()).split("-");
+        var y = parseInt(p[0], 10) || new Date().getFullYear();
+        var m = (parseInt(p[1], 10) || 1) - 1;
+        var day = parseInt(p[2], 10) || 1;
+        return new Date(y, m, day);
+      }
+
+      function shiftDate(iso, delta) {
+        var d = parseLocalISO(iso);
+        d.setDate(d.getDate() + delta);
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function diffDays(isoA, isoB) {
+        return Math.round((parseLocalISO(isoB) - parseLocalISO(isoA)) / 86400000);
+      }
+
+      function formatDateBR(iso) {
+        if (!iso) return "";
+        var p = String(iso).split("-");
+        return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : String(iso);
+      }
+
+      function formatShortDay(iso) {
+        var d = parseLocalISO(iso);
+        return WD_SHORT[d.getDay()] + ", " + pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1);
+      }
+
+      function formatTimeStamp(ts) {
+        var d = new Date(ts || Date.now());
+        return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " às " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      }
+
+      function formatMin(min) {
+        var m = Math.max(0, Math.round(Number(min) || 0));
+        return Math.floor(m / 60) + "h" + pad2(m % 60);
+      }
+
+      function weekStartISO(iso) {
+        var d = parseLocalISO(iso);
+        var day = d.getDay();
+        var diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function inferSector(name) {
+        var n = String(name || "").toLowerCase();
+        var i;
+        for (i = 0; i < DEFAULT_CATALOG.length; i++) {
+          if (DEFAULT_CATALOG[i].name.toLowerCase() === n) return DEFAULT_CATALOG[i].sector;
+        }
+        return "Outros";
+      }
+
+      /* Estado e persistência segura */
+      function defaultState() {
+        return {
+          settings: {
+            appTitle: "Minha Rotina",
+            weeklyGoalMin: 750,
+            monthlyGoalMin: 3000,
+            cycleLength: 28,
+            periodLength: 5,
+            hideCycle: false
+          },
+          tasks: [],
+          notes: [],
+          shoppingCatalog: DEFAULT_CATALOG.slice(),
+          shoppingItems: [],
+          ministryHours: [],
+          weeklySchedule: [],
+          bibleStudies: [],
+          revisits: [],
+          publicWitnessing: [],
+          cycleLogs: {}
+        };
+      }
+
+      function normalizeState(raw) {
+        var base = defaultState();
+        if (!raw || typeof raw !== "object") return base;
+
+        var rs = raw.settings && typeof raw.settings === "object" ? raw.settings : {};
+        var settings = {
+          appTitle: String(rs.appTitle || "Minha Rotina").trim() || "Minha Rotina",
+          weeklyGoalMin: Math.max(1, parseInt(rs.weeklyGoalMin, 10) || 750),
+          monthlyGoalMin: Math.max(1, parseInt(rs.monthlyGoalMin, 10) || 3000),
+          cycleLength: Math.min(60, Math.max(15, parseInt(rs.cycleLength, 10) || 28)),
+          periodLength: Math.min(15, Math.max(1, parseInt(rs.periodLength, 10) || 5)),
+          hideCycle: Boolean(rs.hideCycle)
+        };
+
+        var tasksRaw = Array.isArray(raw.tasks) ? raw.tasks : [];
+        var tasks = tasksRaw.filter(function (t) { return t && typeof t === "object"; }).map(function (t) {
+          var st = String(t.status || "Pendente");
+          if (st === "concluida") st = "Concluída";
+          if (st === "pendente") st = "Pendente";
+          return {
+            id: String(t.id || uid()),
+            title: String(t.title || "").trim(),
+            note: String(t.note || "").trim(),
+            date: String(t.date || todayISO()),
+            time: String(t.time || ""),
+            category: String(t.category || "Pessoal"),
+            priority: t.priority === "alta" || t.priority === "baixa" ? t.priority : "media",
+            status: st,
+            repeat: String(t.repeat || "none"),
+            customDays: Array.isArray(t.customDays) ? t.customDays.map(Number) : []
+          };
+        });
+
+        var notesRaw = Array.isArray(raw.notes) ? raw.notes : [];
+        var notes = notesRaw.filter(function (n) { return n && typeof n === "object"; }).map(function (n) {
+          return {
+            id: String(n.id || uid()),
+            title: String(n.title || ""),
+            content: String(n.content || ""),
+            updatedAt: Number(n.updatedAt) || Date.now()
+          };
+        });
+
+        var catRaw = Array.isArray(raw.shoppingCatalog) ? raw.shoppingCatalog : (Array.isArray(raw.catalog) ? raw.catalog : null);
+        var shoppingCatalog = catRaw && catRaw.length ? catRaw.map(function (c) {
+          if (typeof c === "string") return { name: c.trim(), sector: inferSector(c) };
+          var nm = String((c && c.name) || "").trim();
+          var sec = c && MARKET_SECTORS.indexOf(c.sector) !== -1 ? c.sector : inferSector(nm);
+          return { name: nm, sector: sec };
+        }).filter(function (c) { return c.name.length > 0; }) : base.shoppingCatalog;
+
+        var shopRaw = Array.isArray(raw.shoppingItems) ? raw.shoppingItems : (Array.isArray(raw.shoppingList) ? raw.shoppingList : []);
+        var shoppingItems = shopRaw.filter(function (i) { return i && typeof i === "object"; }).map(function (i) {
+          var nm = String(i.name || "").trim();
+          return {
+            id: String(i.id || uid()),
+            name: nm,
+            qty: String(i.qty || "").trim(),
+            sector: MARKET_SECTORS.indexOf(i.sector) !== -1 ? i.sector : inferSector(nm),
+            picked: Boolean(i.picked)
+          };
+        }).filter(function (i) { return i.name.length > 0; });
+
+        var hoursRaw = Array.isArray(raw.ministryHours) ? raw.ministryHours : (Array.isArray(raw.hoursLogs) ? raw.hoursLogs : []);
+        var ministryHours = hoursRaw.filter(function (h) { return h && typeof h === "object"; }).map(function (h) {
+          return {
+            id: String(h.id || uid()),
+            date: String(h.date || todayISO()),
+            minutes: Math.max(0, parseInt(h.minutes, 10) || 0),
+            note: String(h.note || "").trim()
+          };
+        });
+
+        var schedRaw = Array.isArray(raw.weeklySchedule) ? raw.weeklySchedule : (Array.isArray(raw.scheduleItems) ? raw.scheduleItems : []);
+        var weeklySchedule = schedRaw.filter(function (s) { return s && typeof s === "object"; }).map(function (s) {
+          return {
+            id: String(s.id || uid()),
+            day: String(s.day || "seg"),
+            time: String(s.time || ""),
+            text: String(s.text || "").trim()
+          };
+        });
+
+        var stRaw = Array.isArray(raw.bibleStudies) ? raw.bibleStudies : (Array.isArray(raw.studies) ? raw.studies : []);
+        var bibleStudies = stRaw.filter(function (s) { return s && typeof s === "object"; }).map(function (s) {
+          return {
+            id: String(s.id || uid()),
+            name: String(s.name || "").trim(),
+            pub: String(s.pub || "").trim(),
+            chapter: String(s.chapter || "").trim(),
+            page: String(s.page || "").trim(),
+            note: String(s.note || "").trim()
+          };
+        });
+
+        var revRaw = Array.isArray(raw.revisits) ? raw.revisits : [];
+        var revisits = revRaw.filter(function (r) { return r && typeof r === "object"; }).map(function (r) {
+          return {
+            id: String(r.id || uid()),
+            name: String(r.name || "").trim(),
+            date: String(r.date || todayISO()),
+            note: String(r.note || "").trim()
+          };
+        });
+
+        var tpRaw = Array.isArray(raw.publicWitnessing) ? raw.publicWitnessing : (Array.isArray(raw.publicWitness) ? raw.publicWitness : []);
+        var publicWitnessing = tpRaw.filter(function (t) { return t && typeof t === "object"; }).map(function (t) {
+          return {
+            id: String(t.id || uid()),
+            date: String(t.date || todayISO()),
+            time: String(t.time || ""),
+            partner: String(t.partner || "").trim(),
+            place: String(t.place || "").trim(),
+            showInHoje: t.showInHoje !== undefined ? Boolean(t.showInHoje) : true
+          };
+        });
+
+        var cycRaw = raw.cycleLogs && typeof raw.cycleLogs === "object" ? raw.cycleLogs : (raw.cycleEntries && typeof raw.cycleEntries === "object" ? raw.cycleEntries : {});
+        var cycleLogs = !Array.isArray(cycRaw) ? cycRaw : {};
+
+        return {
+          settings: settings,
+          tasks: tasks,
+          notes: notes,
+          shoppingCatalog: shoppingCatalog,
+          shoppingItems: shoppingItems,
+          ministryHours: ministryHours,
+          weeklySchedule: weeklySchedule,
+          bibleStudies: bibleStudies,
+          revisits: revisits,
+          publicWitnessing: publicWitnessing,
+          cycleLogs: cycleLogs
+        };
+      }
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return memoryStore[key] || null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function loadState() {
+        var i, raw, parsed;
+        for (i = 0; i < LEGACY_KEYS.length; i++) {
+          raw = safeGetStorage(LEGACY_KEYS[i]);
+          if (raw) {
+            try {
+              parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === "object") {
+                return normalizeState(parsed);
+              }
+            } catch (e) {}
+          }
+        }
+        return defaultState();
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        try {
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* Variáveis de UI */
+      var activeTab = "hoje";
+      var activeSubtab = "todas";
+      var activeTeoTab = "horas";
+      var selectedHoursMonth = monthISO(new Date());
+      var selectedCycleMonth = monthISO(new Date());
+      var selectedSectorFilter = "Todos";
+      var selectedCustomDays = [];
+      var selectedSymptoms = [];
+      var activeNoteId = null;
+      var noteAutoSaveTimer = null;
+      var toastTimer = null;
+      var undoFn = null;
+      var showAllUpcoming = false;
+
+      /* Cópia segura com fallback para modal */
+      function copyTextSafe(text, title, hint) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Texto copiado!");
+            }).catch(function () {
+              openCopyModal(title || "Copiar texto", hint || "Selecione e copie o texto abaixo:", text);
+            });
+            return;
+          }
+        } catch (e) {}
+        openCopyModal(title || "Copiar texto", hint || "Selecione e copie o texto abaixo:", text);
+      }
+
+      function openCopyModal(title, hint, text) {
+        var tEl = byId("modalCopyTitle");
+        var hEl = byId("modalCopyHint");
+        var aEl = byId("modalCopyArea");
+        if (tEl) tEl.textContent = title || "Texto pronto";
+        if (hEl) hEl.textContent = hint || "";
+        if (aEl) aEl.value = text || "";
+        openModal("modalCopyText");
+        if (aEl) {
+          setTimeout(function () {
+            try { aEl.focus(); aEl.select(); } catch (e) {}
+          }, 120);
+        }
+      }
+
+      /* Toast + Desfazer (6s) */
+      function showToast(msg, undoCallback) {
+        var bar = byId("toastBar");
+        var msgEl = byId("toastMsg");
+        var undoBtn = byId("toastUndoBtn");
+        var fill = byId("toastProgressFill");
+        if (!bar || !msgEl || !undoBtn || !fill) return;
+
+        clearTimeout(toastTimer);
+        msgEl.textContent = msg;
+        undoFn = typeof undoCallback === "function" ? undoCallback : null;
+        undoBtn.classList.toggle("hidden", !undoFn);
+
+        fill.style.transition = "none";
+        fill.style.transform = "scaleX(1)";
+        bar.classList.add("show");
+        void fill.offsetWidth;
+        var dur = undoFn ? 6000 : 2600;
+        fill.style.transition = "transform " + dur + "ms linear";
+        fill.style.transform = "scaleX(0)";
+
+        toastTimer = setTimeout(function () {
+          bar.classList.remove("show");
+          undoFn = null;
+        }, dur);
+      }
+
+      /* Modais */
+      function openModal(id) {
+        var el = byId(id);
+        if (el) el.classList.add("open");
+      }
+
+      function closeModal(id) {
+        var el = byId(id);
+        if (el) el.classList.remove("open");
+      }
+
+      /* Abas */
+      function switchTab(tab) {
+        activeTab = tab;
+        var btns = document.querySelectorAll(".tab-btn");
+        var i;
+        for (i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
+        }
+        var panels = document.querySelectorAll(".tab-panel");
+        for (i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("active", panels[i].id === "tab-" + tab);
+        }
+        var fab = byId("fabBtn");
+        if (fab) {
+          fab.classList.toggle("hidden", tab === "teocratico" || tab === "ciclo");
+        }
+        renderAll();
+      }
+
+      function switchSubtab(sub) {
+        activeSubtab = sub;
+        var btns = document.querySelectorAll(".subtab-btn");
+        var i;
+        for (i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-subtab") === sub);
+        }
+        var panels = document.querySelectorAll(".subpanel");
+        for (i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("active", panels[i].id === "subtab-" + sub);
+        }
+      }
+
+      function switchTeoTab(t) {
+        activeTeoTab = t;
+        var btns = document.querySelectorAll(".teo-tab-btn");
+        var i;
+        for (i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-teotab") === t);
+        }
+        var panels = document.querySelectorAll(".teo-panel");
+        for (i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("active", panels[i].id === "teo-" + t);
+        }
+      }
+
+      /* Recorrência */
+      function getRepeatLabel(t) {
+        if (!t.repeat || t.repeat === "none") return "";
+        if (t.repeat === "daily") return "Diária";
+        if (t.repeat === "weekdays") return "Seg–Sex";
+        if (t.repeat === "weekly") return "Semanal";
+        if (t.repeat === "monthly") return "Mensal";
+        if (t.repeat === "custom") return "Dias esp.";
+        return "";
+      }
+
+      function computeNextDate(task) {
+        var base = task.date || todayISO();
+        if (task.repeat === "daily") return shiftDate(base, 1);
+        if (task.repeat === "weekly") return shiftDate(base, 7);
+        if (task.repeat === "monthly") {
+          var d = parseLocalISO(base);
+          d.setMonth(d.getMonth() + 1);
+          return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+        }
+        if (task.repeat === "weekdays") {
+          var w = shiftDate(base, 1);
+          while (parseLocalISO(w).getDay() === 0 || parseLocalISO(w).getDay() === 6) {
+            w = shiftDate(w, 1);
+          }
+          return w;
+        }
+        if (task.repeat === "custom" && Array.isArray(task.customDays) && task.customDays.length) {
+          var i, cand;
+          for (i = 1; i <= 7; i++) {
+            cand = shiftDate(base, i);
+            if (task.customDays.indexOf(parseLocalISO(cand).getDay()) !== -1) return cand;
+          }
+        }
+        return shiftDate(base, 1);
+      }
+
+      /* Renderizadores */
+      function renderTaskCard(t) {
+        var done = t.status === "Concluída";
+        var prioLabel = t.priority === "alta" ? "Alta" : (t.priority === "baixa" ? "Baixa" : "Média");
+        var prioCls = t.priority === "alta" ? "badge-high" : (t.priority === "baixa" ? "badge-low" : "badge-med");
+        var rep = getRepeatLabel(t);
+        var checkSvg = done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : "";
+
+        return '<div class="item-card ' + (done ? "done" : "") + '">' +
+          '<button type="button" class="check-circle ' + (done ? "checked" : "") + '" data-action="toggle-task" data-id="' + escapeHtml(t.id) + '" aria-label="Marcar tarefa">' + checkSvg + '</button>' +
+          '<button type="button" class="item-body" data-action="edit-task" data-id="' + escapeHtml(t.id) + '">' +
+            '<div class="item-title">' + escapeHtml(t.title) + '</div>' +
+            (t.note ? '<div class="item-note">' + escapeHtml(t.note) + '</div>' : "") +
+            '<div class="item-meta">' +
+              '<span class="badge badge-cat">' + escapeHtml(t.category) + '</span>' +
+              '<span class="badge ' + prioCls + '">' + prioLabel + '</span>' +
+              (t.status === "Em andamento" ? '<span class="badge pill-accent">Em andamento</span>' : "") +
+              '<span class="badge">' + formatDateBR(t.date) + (t.time ? " às " + escapeHtml(t.time) : "") + '</span>' +
+              (rep ? '<span class="badge badge-rep">' + escapeHtml(rep) + '</span>' : "") +
+            '</div>' +
+          '</button>' +
+          '<div class="item-actions">' +
+            '<button type="button" class="mini-btn del" data-action="del-task" data-id="' + escapeHtml(t.id) + '" aria-label="Excluir tarefa">✕</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderTpHomeCard(tp) {
+        return '<div class="item-card tp-card">' +
+          '<button type="button" class="item-body" data-action="edit-tp" data-id="' + escapeHtml(tp.id) + '">' +
+            '<div class="item-title">Testemunho Público — ' + escapeHtml(tp.partner) + '</div>' +
+            (tp.place ? '<div class="item-note">Local: ' + escapeHtml(tp.place) + '</div>' : "") +
+            '<div class="item-meta">' +
+              '<span class="badge pill-accent">Testemunho Público</span>' +
+              '<span class="badge">' + formatDateBR(tp.date) + (tp.time ? " às " + escapeHtml(tp.time) : "") + '</span>' +
+            '</div>' +
+          '</button>' +
+          '<div class="item-actions">' +
+            '<button type="button" class="mini-btn" data-action="switch-tab" data-tab="teocratico" aria-label="Abrir Teocrático">↗</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderSummary() {
+        var today = todayISO();
+        var todayPending = state.tasks.filter(function (t) { return t.date === today && t.status !== "Concluída"; }).length;
+        var tpToday = state.publicWitnessing.filter(function (tp) { return tp.showInHoje && tp.date === today; }).length;
+        var doneToday = state.tasks.filter(function (t) { return t.date === today && t.status === "Concluída"; }).length;
+        var late = state.tasks.filter(function (t) { return t.date < today && t.status !== "Concluída"; }).length;
+
+        var elToday = byId("sumToday");
+        var elDone = byId("sumDone");
+        var elLate = byId("sumLate");
+        if (elToday) elToday.textContent = todayPending + tpToday;
+        if (elDone) elDone.textContent = doneToday;
+        if (elLate) elLate.textContent = late;
+      }
+
+      function renderNotesBadge() {
+        var b = byId("notesCountBadge");
+        if (!b) return;
+        var c = state.notes.length;
+        b.textContent = c === 1 ? "1 nota" : (c + " notas");
+      }
+
+      function renderHoje() {
+        var today = todayISO();
+        var tomorrow = shiftDate(today, 1);
+
+        var tTasks = state.tasks.filter(function (t) { return t.date === today; });
+        var tTps = state.publicWitnessing.filter(function (tp) { return tp.showInHoje && tp.date === today; });
+        tTasks.sort(function (a, b) {
+          var da = a.status === "Concluída" ? 1 : 0;
+          var db = b.status === "Concluída" ? 1 : 0;
+          if (da !== db) return da - db;
+          return (a.time || "99:99").localeCompare(b.time || "99:99");
+        });
+
+        var hHeading = byId("homeTodayHeading");
+        var hCount = byId("homeTodayCount");
+        var hList = byId("homeTodayList");
+        if (hHeading) hHeading.textContent = "Hoje · " + formatShortDay(today);
+        if (hCount) hCount.textContent = (tTasks.length + tTps.length) + ((tTasks.length + tTps.length) === 1 ? " item" : " itens");
+        if (hList) {
+          var tHtml = tTps.map(renderTpHomeCard).join("") + tTasks.map(renderTaskCard).join("");
+          hList.innerHTML = tHtml || '<div class="card empty-state">Nenhuma atividade para hoje. Toque no botão <strong>+</strong> para adicionar.</div>';
+        }
+
+        // Amanhã
+        var tomTasks = state.tasks.filter(function (t) { return t.date === tomorrow; });
+        var tomTps = state.publicWitnessing.filter(function (tp) { return tp.showInHoje && tp.date === tomorrow; });
+        var tomSec = byId("homeTomorrowSection");
+        var tomHeading = byId("homeTomorrowHeading");
+        var tomCount = byId("homeTomorrowCount");
+        var tomList = byId("homeTomorrowList");
+        if (tomSec && tomHeading && tomCount && tomList) {
+          if (tomTasks.length + tomTps.length > 0) {
+            tomSec.classList.remove("hidden");
+            tomHeading.textContent = "Amanhã · " + formatShortDay(tomorrow);
+            tomCount.textContent = (tomTasks.length + tomTps.length) + ((tomTasks.length + tomTps.length) === 1 ? " item" : " itens");
+            tomList.innerHTML = tomTps.map(renderTpHomeCard).join("") + tomTasks.map(renderTaskCard).join("");
+          } else {
+            tomSec.classList.add("hidden");
+          }
+        }
+
+        // Próximos dias
+        var upItems = [];
+        state.publicWitnessing.forEach(function (tp) {
+          if (tp.showInHoje && tp.date > tomorrow) upItems.push({ date: tp.date, time: tp.time || "99:99", type: "tp", item: tp });
+        });
+        state.tasks.forEach(function (t) {
+          if (t.date > tomorrow) upItems.push({ date: t.date, time: t.time || "99:99", type: "task", item: t });
+        });
+        upItems.sort(function (a, b) {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return a.time.localeCompare(b.time);
+        });
+
+        var upSec = byId("homeUpcomingSection");
+        var upCount = byId("homeUpcomingCount");
+        var upList = byId("homeUpcomingList");
+        var btnTog = byId("btnToggleUpcoming");
+        if (upSec && upCount && upList && btnTog) {
+          if (upItems.length > 0) {
+            upSec.classList.remove("hidden");
+            upCount.textContent = upItems.length + (upItems.length === 1 ? " item" : " itens");
+            var visible = showAllUpcoming ? upItems : upItems.slice(0, 10);
+            var lastDate = "";
+            var html = "";
+            visible.forEach(function (entry) {
+              if (entry.date !== lastDate) {
+                lastDate = entry.date;
+                html += '<div class="home-date-tag">' + escapeHtml(formatShortDay(entry.date)) + '</div>';
+              }
+              html += entry.type === "tp" ? renderTpHomeCard(entry.item) : renderTaskCard(entry.item);
+            });
+            upList.innerHTML = html;
+            if (upItems.length > 10) {
+              btnTog.classList.remove("hidden");
+              btnTog.textContent = showAllUpcoming ? "Mostrar menos" : ("Ver todos (" + upItems.length + ")");
+            } else {
+              btnTog.classList.add("hidden");
+            }
+          } else {
+            upSec.classList.add("hidden");
+            btnTog.classList.add("hidden");
+          }
+        }
+      }
+
+      function renderAllTasks() {
+        var qEl = byId("tasksSearch");
+        var cEl = byId("tasksCat");
+        var sEl = byId("tasksStatus");
+        var pEl = byId("tasksPriority");
+        var clrBtn = byId("btnClearTaskFilters");
+        var listEl = byId("allTasksList");
+        if (!qEl || !cEl || !sEl || !pEl || !listEl) return;
+
+        var q = qEl.value.trim().toLowerCase();
+        var cat = cEl.value;
+        var st = sEl.value;
+        var pr = pEl.value;
+        var today = todayISO();
+
+        var hasFilter = q !== "" || cat !== "Todas" || st !== "Todas" || pr !== "Todas";
+        if (clrBtn) clrBtn.classList.toggle("hidden", !hasFilter);
+
+        var filtered = state.tasks.filter(function (t) {
+          if (cat !== "Todas" && t.category !== cat) return false;
+          if (pr !== "Todas" && t.priority !== pr) return false;
+          if (st === "Pendentes" && t.status !== "Pendente") return false;
+          if (st === "Em andamento" && t.status !== "Em andamento") return false;
+          if (st === "Concluídas" && t.status !== "Concluída") return false;
+          if (st === "Atrasadas" && !(t.date < today && t.status !== "Concluída")) return false;
+          if (q && (t.title + " " + t.note).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var pOrder = { alta: 0, media: 1, baixa: 2 };
+        filtered.sort(function (a, b) {
+          var da = a.status === "Concluída" ? 1 : 0;
+          var db = b.status === "Concluída" ? 1 : 0;
+          if (da !== db) return da - db;
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          if ((a.time || "99:99") !== (b.time || "99:99")) return (a.time || "99:99").localeCompare(b.time || "99:99");
+          return (pOrder[a.priority] || 1) - (pOrder[b.priority] || 1);
+        });
+
+        listEl.innerHTML = filtered.length
+          ? filtered.map(renderTaskCard).join("")
+          : '<div class="card empty-state">Nenhuma tarefa encontrada.</div>';
+      }
+
+      /* Bloco de Notas */
+      function renderNotesList() {
+        renderNotesBadge();
+        var sEl = byId("notesSearch");
+        var listEl = byId("notesListContainer");
+        if (!sEl || !listEl) return;
+
+        var q = sEl.value.trim().toLowerCase();
+        var sorted = state.notes.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+        var filtered = sorted.filter(function (n) {
+          return !q || (n.title + " " + n.content).toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!filtered.length) {
+          listEl.innerHTML = sorted.length
+            ? '<div class="empty-state">Nenhuma nota encontrada para essa busca.</div>'
+            : '<div class="empty-state">Nenhuma nota ainda.<br/>Toque em <strong>+ Nova Nota</strong> para escrever!</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (n) {
+          var lines = String(n.content || "").split(/\r?\n/);
+          var titleText = n.title.trim() || (lines[0] || "").trim() || "Nota sem título";
+          var prevText = n.title.trim() ? n.content.trim() : lines.slice(1).join(" ").trim();
+          return '<div class="note-list-card">' +
+            '<button type="button" class="note-open-area" data-action="open-note" data-id="' + escapeHtml(n.id) + '">' +
+              '<div class="note-card-title">' + escapeHtml(titleText) + '</div>' +
+              (prevText ? '<div class="note-card-preview">' + escapeHtml(prevText.slice(0, 120)) + '</div>' : "") +
+              '<div class="note-card-date">Editada em ' + formatTimeStamp(n.updatedAt) + '</div>' +
+            '</button>' +
+            '<button type="button" class="mini-btn del" data-action="del-note" data-id="' + escapeHtml(n.id) + '" aria-label="Excluir nota">✕</button>' +
+          '</div>';
+        }).join("");
+      }
+
+      function persistActiveNote() {
+        var tEl = byId("noteTitleInput");
+        var cEl = byId("noteContentInput");
+        var sEl = byId("noteSavedStatus");
+        var dBtn = byId("btnDeleteCurrentNote");
+        if (!tEl || !cEl || !sEl) return;
+
+        var title = tEl.value;
+        var content = cEl.value;
+        var hasText = title.trim().length > 0 || content.trim().length > 0;
+
+        if (!activeNoteId) {
+          if (!hasText) {
+            sEl.textContent = "Nova nota";
+            return;
+          }
+          var created = { id: uid(), title: title, content: content, updatedAt: Date.now() };
+          state.notes.unshift(created);
+          activeNoteId = created.id;
+          if (dBtn) dBtn.classList.remove("hidden");
+        } else {
+          var existing = state.notes.find(function (n) { return n.id === activeNoteId; });
+          if (existing) {
+            existing.title = title;
+            existing.content = content;
+            existing.updatedAt = Date.now();
+          }
+        }
+        saveState();
+        renderNotesBadge();
+        sEl.textContent = "Salvo";
+      }
+
+      function openNoteEditor(noteId) {
+        clearTimeout(noteAutoSaveTimer);
+        activeNoteId = noteId || null;
+        var n = activeNoteId ? state.notes.find(function (x) { return x.id === activeNoteId; }) : null;
+        var tEl = byId("noteTitleInput");
+        var cEl = byId("noteContentInput");
+        var sEl = byId("noteSavedStatus");
+        var dBtn = byId("btnDeleteCurrentNote");
+        var lView = byId("notesListView");
+        var eView = byId("notesEditorView");
+        if (tEl) tEl.value = n ? n.title : "";
+        if (cEl) cEl.value = n ? n.content : "";
+        if (sEl) sEl.textContent = n ? "Salvo" : "Nova nota";
+        if (dBtn) dBtn.classList.toggle("hidden", !n);
+        if (lView) lView.classList.add("hidden");
+        if (eView) eView.classList.remove("hidden");
+        if (cEl) {
+          try { cEl.focus(); } catch (e) {}
+        }
+      }
+
+      /* Compras */
+      function initSectorSelect() {
+        var el = byId("shopNewSector");
+        if (!el) return;
+        el.innerHTML = MARKET_SECTORS.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+        }).join("");
+      }
+
+      function renderShopping() {
+        var chipsEl = byId("sectorFilterChips");
+        var searchEl = byId("catalogSearch");
+        var addBtn = byId("btnAddNewCatalog");
+        var gridEl = byId("catalogGrid");
+        var badgeEl = byId("shopBadge");
+        var aCountEl = byId("activeShopCount");
+        var pCountEl = byId("pickedShopCount");
+        var aListEl = byId("activeShopList");
+        var pListEl = byId("pickedShopList");
+        if (!chipsEl || !searchEl || !gridEl || !aListEl || !pListEl) return;
+
+        var chips = ["Todos"].concat(MARKET_SECTORS);
+        chipsEl.innerHTML = chips.map(function (sec) {
+          return '<button type="button" class="chip-btn ' + (selectedSectorFilter === sec ? "active" : "") + '" data-action="filter-sector" data-sector="' + escapeHtml(sec) + '">' + escapeHtml(sec) + '</button>';
+        }).join("");
+
+        var qRaw = searchEl.value.trim();
+        var q = qRaw.toLowerCase();
+
+        var activeItems = state.shoppingItems.filter(function (i) { return !i.picked; });
+        var pickedItems = state.shoppingItems.filter(function (i) { return i.picked; });
+        if (badgeEl) badgeEl.textContent = activeItems.length;
+        if (aCountEl) aCountEl.textContent = activeItems.length + (activeItems.length === 1 ? " item" : " itens");
+        if (pCountEl) pCountEl.textContent = pickedItems.length;
+
+        var catFiltered = state.shoppingCatalog.filter(function (c) {
+          if (selectedSectorFilter !== "Todos" && c.sector !== selectedSectorFilter) return false;
+          if (q && c.name.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var exactMatch = qRaw && state.shoppingCatalog.some(function (c) { return c.name.toLowerCase() === q; });
+        if (addBtn) {
+          if (qRaw && !exactMatch) {
+            addBtn.classList.remove("hidden");
+            addBtn.textContent = '+ Cadastrar "' + qRaw.slice(0, 16) + '" e adicionar';
+          } else {
+            addBtn.classList.add("hidden");
+          }
+        }
+
+        gridEl.innerHTML = catFiltered.length
+          ? catFiltered.map(function (c) {
+              var inList = activeItems.some(function (i) { return i.name.toLowerCase() === c.name.toLowerCase(); });
+              return '<button type="button" class="catalog-chip ' + (inList ? "in-list" : "") + '" data-action="add-catalog-item" data-name="' + escapeHtml(c.name) + '" data-sector="' + escapeHtml(c.sector) + '">' + (inList ? "✓ " : "+ ") + escapeHtml(c.name) + '</button>';
+            }).join("")
+          : '<div style="font-size:14px;color:var(--text-muted);padding:6px 0;">Item não encontrado. Use o botão acima para cadastrar!</div>';
+
+        if (!activeItems.length) {
+          aListEl.innerHTML = '<div class="empty-state" style="padding:12px;">Lista ativa vazia. Toque nos itens acima para adicionar.</div>';
+        } else {
+          aListEl.innerHTML = MARKET_SECTORS.map(function (sec) {
+            var group = activeItems.filter(function (i) { return (i.sector || "Outros") === sec; });
+            if (!group.length) return "";
+            return '<div class="sector-group">' +
+              '<div class="sector-heading"><span>' + escapeHtml(sec) + '</span><span>' + group.length + '</span></div>' +
+              group.map(function (i) {
+                return '<div class="shop-row">' +
+                  '<div class="shop-left">' +
+                    '<button type="button" class="check-circle" data-action="toggle-shop" data-id="' + escapeHtml(i.id) + '" aria-label="Marcar item"></button>' +
+                    '<div><div class="shop-name">' + escapeHtml(i.name) + '</div>' + (i.qty ? '<div class="shop-sub">' + escapeHtml(i.qty) + '</div>' : "") + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="mini-btn del" data-action="del-shop" data-id="' + escapeHtml(i.id) + '" aria-label="Remover item">✕</button>' +
+                '</div>';
+              }).join("") +
+            '</div>';
+          }).join("");
+        }
+
+        pListEl.innerHTML = pickedItems.map(function (i) {
+          return '<div class="shop-row picked">' +
+            '<div class="shop-left">' +
+              '<button type="button" class="check-circle checked" data-action="toggle-shop" data-id="' + escapeHtml(i.id) + '" aria-label="Desmarcar item">✓</button>' +
+              '<div><div class="shop-name">' + escapeHtml(i.name) + (i.qty ? " (" + escapeHtml(i.qty) + ")" : "") + '</div><div class="shop-sub">' + escapeHtml(i.sector || "Outros") + '</div></div>' +
+            '</div>' +
+            '<button type="button" class="mini-btn del" data-action="del-shop" data-id="' + escapeHtml(i.id) + '" aria-label="Excluir item">✕</button>' +
+          '</div>';
+        }).join("");
+      }
+
+      /* Teocrático */
+      function renderTeocratico() {
+        var today = todayISO();
+        var wStart = weekStartISO(today);
+        var wEnd = shiftDate(wStart, 6);
+
+        var weekMin = state.ministryHours.filter(function (l) { return l.date >= wStart && l.date <= wEnd; })
+          .reduce(function (s, l) { return s + (l.minutes || 0); }, 0);
+        var monthMin = state.ministryHours.filter(function (l) { return l.date.slice(0, 7) === selectedHoursMonth; })
+          .reduce(function (s, l) { return s + (l.minutes || 0); }, 0);
+
+        var wGoal = state.settings.weeklyGoalMin || 750;
+        var mGoal = state.settings.monthlyGoalMin || 3000;
+        var wPct = Math.min(100, Math.round((weekMin / wGoal) * 100));
+        var mPct = Math.min(100, Math.round((monthMin / mGoal) * 100));
+
+        var wNums = byId("weekGoalNums"), wFill = byId("weekProgressFill"), wPctEl = byId("weekGoalPct"), wLeft = byId("weekGoalLeft");
+        if (wNums) wNums.textContent = formatMin(weekMin) + " / " + formatMin(wGoal);
+        if (wFill) { wFill.style.width = wPct + "%"; wFill.classList.toggle("done", weekMin >= wGoal); }
+        if (wPctEl) wPctEl.textContent = wPct + "%";
+        if (wLeft) wLeft.textContent = weekMin >= wGoal ? "Meta atingida!" : ("Faltam " + formatMin(wGoal - weekMin));
+
+        var mNums = byId("monthGoalNums"), mFill = byId("monthProgressFill"), mPctEl = byId("monthGoalPct"), mLeft = byId("monthGoalLeft");
+        if (mNums) mNums.textContent = formatMin(monthMin) + " / " + formatMin(mGoal);
+        if (mFill) { mFill.style.width = mPct + "%"; mFill.classList.toggle("done", monthMin >= mGoal); }
+        if (mPctEl) mPctEl.textContent = mPct + "%";
+        if (mLeft) mLeft.textContent = monthMin >= mGoal ? "Meta atingida!" : ("Faltam " + formatMin(mGoal - monthMin));
+
+        var mlEl = byId("hoursMonthLabel");
+        if (mlEl) {
+          var mp = selectedHoursMonth.split("-").map(Number);
+          mlEl.textContent = new Date(mp[0], mp[1] - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        }
+
+        var hList = byId("hoursLogList");
+        if (hList) {
+          var logs = state.ministryHours.filter(function (l) { return l.date.slice(0, 7) === selectedHoursMonth; })
+            .sort(function (a, b) { return b.date.localeCompare(a.date); });
+          hList.innerHTML = logs.length
+            ? logs.map(function (l) {
+                return '<div class="log-row">' +
+                  '<div><div style="font-weight:700;">' + formatDateBR(l.date) + ' • ' + formatMin(l.minutes) + '</div>' +
+                  (l.note ? '<div style="font-size:13px;color:var(--text-muted);">' + escapeHtml(l.note) + '</div>' : "") + '</div>' +
+                  '<div class="log-row-actions">' +
+                    '<button type="button" class="mini-btn" data-action="edit-hour" data-id="' + escapeHtml(l.id) + '" aria-label="Editar">✎</button>' +
+                    '<button type="button" class="mini-btn del" data-action="del-hour" data-id="' + escapeHtml(l.id) + '" aria-label="Excluir">✕</button>' +
+                  '</div></div>';
+              }).join("")
+            : '<div class="empty-state" style="padding:10px;">Nenhum registro neste mês.</div>';
+        }
+
+        var scEl = byId("scheduleContainer");
+        if (scEl) {
+          scEl.innerHTML = WEEK_DAYS.map(function (wd) {
+            var entries = state.weeklySchedule.filter(function (s) { return s.day === wd.key; });
+            return '<div class="schedule-day-block">' +
+              '<div class="schedule-day-header">' +
+                '<span class="schedule-day-name">' + wd.label + '</span>' +
+                '<button type="button" class="btn btn-soft btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" data-action="open-sched-day" data-day="' + wd.key + '">+ Dia</button>' +
+              '</div>' +
+              (entries.length
+                ? entries.map(function (en) {
+                    return '<div class="schedule-entry">' +
+                      '<span style="flex:1;word-break:break-word;">' + (en.time ? '<strong>' + escapeHtml(en.time) + '</strong> — ' : "") + escapeHtml(en.text) + '</span>' +
+                      '<div style="display:flex;gap:4px;">' +
+                        '<button type="button" class="mini-btn" style="width:34px;height:34px;" data-action="edit-sched" data-id="' + escapeHtml(en.id) + '">✎</button>' +
+                        '<button type="button" class="mini-btn del" style="width:34px;height:34px;" data-action="del-sched" data-id="' + escapeHtml(en.id) + '">✕</button>' +
+                      '</div></div>';
+                  }).join("")
+                : '<div style="font-size:13px;color:var(--text-muted);">Sem atividade fixa.</div>') +
+            '</div>';
+          }).join("");
+        }
+
+        var stEl = byId("studiesList");
+        if (stEl) {
+          stEl.innerHTML = state.bibleStudies.length
+            ? state.bibleStudies.map(function (st) {
+                return '<div class="log-row">' +
+                  '<div><div style="font-weight:700;">' + escapeHtml(st.name) + '</div>' +
+                  '<div style="font-size:14px;color:var(--text-muted);">' + escapeHtml(st.pub) + ' • ' + escapeHtml(st.chapter) + (st.page ? ' • ' + escapeHtml(st.page) : "") + '</div>' +
+                  (st.note ? '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;">' + escapeHtml(st.note) + '</div>' : "") + '</div>' +
+                  '<div class="log-row-actions">' +
+                    '<button type="button" class="mini-btn" data-action="edit-study" data-id="' + escapeHtml(st.id) + '" aria-label="Editar">✎</button>' +
+                    '<button type="button" class="mini-btn del" data-action="del-study" data-id="' + escapeHtml(st.id) + '" aria-label="Excluir">✕</button>' +
+                  '</div></div>';
+              }).join("")
+            : '<div class="empty-state" style="padding:10px;">Nenhum estudo cadastrado ainda.</div>';
+        }
+
+        var rvEl = byId("revisitsList");
+        var rvS = byId("revisitSearch");
+        if (rvEl) {
+          var rq = rvS ? rvS.value.trim().toLowerCase() : "";
+          var revs = state.revisits.filter(function (r) {
+            return !rq || (r.name + " " + r.note).toLowerCase().indexOf(rq) !== -1;
+          }).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+          rvEl.innerHTML = revs.length
+            ? revs.map(function (r) {
+                return '<div class="note-card">' +
+                  '<div style="flex:1;min-width:0;">' +
+                    '<div style="font-weight:700;font-size:16px;">' + escapeHtml(r.name) + '</div>' +
+                    '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">' + formatDateBR(r.date) + '</div>' +
+                    '<div style="font-size:14px;color:var(--text);white-space:pre-wrap;word-break:break-word;">' + escapeHtml(r.note) + '</div>' +
+                  '</div>' +
+                  '<div class="log-row-actions" style="flex-direction:column;">' +
+                    '<button type="button" class="mini-btn" data-action="edit-revisit" data-id="' + escapeHtml(r.id) + '" aria-label="Editar">✎</button>' +
+                    '<button type="button" class="mini-btn del" data-action="del-revisit" data-id="' + escapeHtml(r.id) + '" aria-label="Excluir">✕</button>' +
+                  '</div></div>';
+              }).join("")
+            : '<div class="empty-state" style="padding:10px;">Nenhuma revisita anotada ainda.</div>';
+        }
+
+        var tpEl = byId("tpList");
+        if (tpEl) {
+          var tps = state.publicWitnessing.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+          tpEl.innerHTML = tps.length
+            ? tps.map(function (tp) {
+                return '<div class="log-row">' +
+                  '<div><div style="font-weight:700;">' + formatDateBR(tp.date) + (tp.time ? ' às ' + escapeHtml(tp.time) : "") + '</div>' +
+                  '<div style="font-size:14px;color:var(--text-muted);">Com: ' + escapeHtml(tp.partner) + (tp.place ? ' • ' + escapeHtml(tp.place) : "") + '</div>' +
+                  (tp.showInHoje ? '<div class="badge pill-accent" style="margin-top:6px;">Visível em Hoje</div>' : "") + '</div>' +
+                  '<div class="log-row-actions">' +
+                    '<button type="button" class="mini-btn" data-action="edit-tp" data-id="' + escapeHtml(tp.id) + '" aria-label="Editar">✎</button>' +
+                    '<button type="button" class="mini-btn del" data-action="del-tp" data-id="' + escapeHtml(tp.id) + '" aria-label="Excluir">✕</button>' +
+                  '</div></div>';
+              }).join("")
+            : '<div class="empty-state" style="padding:10px;">Nenhum agendamento de testemunho público.</div>';
+        }
+      }
+
+      /* Ciclo (exclusivo na aba Ciclo) */
+      function computeCycleStats() {
+        var logs = state.cycleLogs || {};
+        var days = Object.keys(logs).filter(function (d) {
+          return logs[d] && logs[d].flow && logs[d].flow !== "Nenhum";
+        }).sort();
+        var cycles = [];
+        days.forEach(function (d) {
+          if (!cycles.length) {
+            cycles.push({ start: d, end: d, days: 1, length: null });
+          } else {
+            var last = cycles[cycles.length - 1];
+            if (diffDays(last.end, d) <= 2) {
+              last.end = d;
+              last.days = diffDays(last.start, last.end) + 1;
+            } else {
+              last.length = diffDays(last.start, d);
+              cycles.push({ start: d, end: d, days: 1, length: null });
+            }
+          }
+        });
+        var lens = cycles.filter(function (c) { return c.length >= 15 && c.length <= 60; }).map(function (c) { return c.length; });
+        var avgCycle = lens.length ? Math.round(lens.reduce(function (a, b) { return a + b; }, 0) / lens.length) : (state.settings.cycleLength || 28);
+        var avgPeriod = cycles.length ? Math.round(cycles.reduce(function (a, b) { return a + b.days; }, 0) / cycles.length) : (state.settings.periodLength || 5);
+        return { cycles: cycles, avgCycle: avgCycle, avgPeriod: avgPeriod };
+      }
+
+      function renderCycle() {
+        var eyeEl = byId("cycleEyeIcon");
+        var privTxt = byId("cyclePrivacyStatusText");
+        var sens = byId("cycleSensitiveArea");
+        var hidden = Boolean(state.settings.hideCycle);
+        if (eyeEl) eyeEl.innerHTML = hidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+        if (privTxt) privTxt.textContent = hidden ? "Modo privacidade ativo (borrado)" : "Dados visíveis";
+        if (sens) sens.classList.toggle("cycle-blur", hidden);
+
+        var info = computeCycleStats();
+        var cycles = info.cycles;
+        var avgCycle = info.avgCycle;
+        var avgPeriod = info.avgPeriod;
+        var today = todayISO();
+
+        var acEl = byId("statAvgCycle"), apEl = byId("statAvgPeriod"), ndEl = byId("statNextDate");
+        if (acEl) acEl.textContent = avgCycle + " dias";
+        if (apEl) apEl.textContent = avgPeriod + " dias";
+
+        var dayEl = byId("cycleDayDisplay"), badgeEl = byId("cyclePhaseBadge"), predEl = byId("cycleNextPredText");
+        var nextStart = null, predEnd = null, ovulDay = null, fertStart = null, fertEnd = null;
+
+        if (!cycles.length) {
+          if (dayEl) dayEl.textContent = "Sem registros";
+          if (badgeEl) { badgeEl.textContent = "Inicie seu registro"; badgeEl.className = "pill"; }
+          if (predEl) predEl.textContent = "Toque no botão abaixo para registrar o primeiro dia da sua menstruação.";
+          if (ndEl) ndEl.textContent = "--/--";
+        } else {
+          var last = cycles[cycles.length - 1];
+          var dayNum = Math.max(1, diffDays(last.start, today) + 1);
+          nextStart = shiftDate(last.start, avgCycle);
+          predEnd = shiftDate(nextStart, avgPeriod - 1);
+          ovulDay = shiftDate(nextStart, -14);
+          fertStart = shiftDate(ovulDay, -5);
+          fertEnd = shiftDate(ovulDay, 1);
+
+          if (dayEl) dayEl.textContent = "Dia " + dayNum + " do ciclo";
+          var np = nextStart.split("-");
+          if (ndEl) ndEl.textContent = np[2] + "/" + np[1];
+
+          var diff = diffDays(today, nextStart);
+          if (predEl) {
+            predEl.innerHTML = diff > 0
+              ? ("Próxima prevista: <strong>" + formatDateBR(nextStart) + "</strong> (faltam " + diff + (diff === 1 ? " dia)" : " dias)"))
+              : (diff === 0 ? "Previsão de início: <strong>hoje</strong>." : ("Previsão foi <strong>" + formatDateBR(nextStart) + "</strong> (" + Math.abs(diff) + " dia(s) atrás)."));
+          }
+
+          var tEnt = state.cycleLogs[today];
+          if (badgeEl) {
+            if ((tEnt && tEnt.flow && tEnt.flow !== "Nenhum") || dayNum <= avgPeriod) {
+              badgeEl.textContent = "Menstruação"; badgeEl.className = "pill pill-danger";
+            } else if (today === ovulDay) {
+              badgeEl.textContent = "Ovulação"; badgeEl.className = "pill pill-success";
+            } else if (today >= fertStart && today <= fertEnd) {
+              badgeEl.textContent = "Janela Fértil"; badgeEl.className = "pill pill-success";
+            } else if (today < fertStart) {
+              badgeEl.textContent = "Folicular"; badgeEl.className = "pill";
+            } else {
+              badgeEl.textContent = "Lútea"; badgeEl.className = "pill";
+            }
+          }
+        }
+
+        var mp = selectedCycleMonth.split("-").map(Number);
+        var y = mp[0], m = mp[1] - 1;
+        var first = new Date(y, m, 1);
+        var cml = byId("cycleMonthLabel");
+        if (cml) cml.textContent = first.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+        var grid = byId("cycleCalGrid");
+        if (grid) {
+          var cells = [];
+          var i, d;
+          for (i = 0; i < first.getDay(); i++) cells.push('<div class="cal-cell empty"></div>');
+          var dim = new Date(y, m + 1, 0).getDate();
+          for (d = 1; d <= dim; d++) {
+            var iso = y + "-" + pad2(m + 1) + "-" + pad2(d);
+            var ent = state.cycleLogs[iso];
+            var isP = ent && ent.flow && ent.flow !== "Nenhum";
+            var hasS = ent && ((Array.isArray(ent.symptoms) && ent.symptoms.length) || ent.note);
+            var isPr = nextStart && !isP && iso >= nextStart && iso <= predEnd;
+            var isF = fertStart && !isP && !isPr && iso >= fertStart && iso <= fertEnd;
+            var isO = ovulDay && iso === ovulDay;
+            var cls = "cal-cell" + (iso === today ? " today" : "") + (isP ? " period" : (isPr ? " period-pred" : (isF ? " fertile" : "")));
+            var dots = (isO || hasS) ? ('<span class="cal-dots">' + (isO ? '<span class="dot-ovul"></span>' : "") + (hasS ? '<span class="dot-symp"></span>' : "") + '</span>') : "";
+            cells.push('<button type="button" class="' + cls + '" data-action="open-cycle-date" data-date="' + iso + '">' + d + dots + '</button>');
+          }
+          grid.innerHTML = cells.join("");
+        }
+
+        var hc = byId("cycleHistoryCount"), hl = byId("cycleHistoryList");
+        if (hc) hc.textContent = cycles.length + (cycles.length === 1 ? " ciclo" : " ciclos");
+        if (hl) {
+          hl.innerHTML = cycles.length
+            ? cycles.slice().reverse().map(function (c) {
+                return '<div class="log-row">' +
+                  '<div><div style="font-weight:700;">Início: ' + formatDateBR(c.start) + '</div>' +
+                  '<div style="font-size:13px;color:var(--text-muted);">Fluxo: ' + c.days + ' dia(s) • ' + (c.length ? ('Ciclo: ' + c.length + ' dias') : 'Em andamento') + '</div></div>' +
+                  '<button type="button" class="btn btn-soft btn-sm" data-action="open-cycle-date" data-date="' + escapeHtml(c.start) + '">Ver</button>' +
+                '</div>';
+              }).join("")
+            : '<div class="empty-state" style="padding:10px;">Nenhum ciclo registrado ainda.</div>';
+        }
+      }
+
+      function renderSymptoms() {
+        var el = byId("symptomsGrid");
+        if (!el) return;
+        el.innerHTML = SYMPTOMS_OPTIONS.map(function (sym) {
+          var act = selectedSymptoms.indexOf(sym) !== -1;
+          return '<button type="button" class="symptom-chip ' + (act ? "active" : "") + '" data-action="toggle-symptom" data-sym="' + escapeHtml(sym) + '">' + escapeHtml(sym) + '</button>';
+        }).join("");
+      }
+
+      function setFlowUI(val) {
+        var fEl = byId("cycleFlow");
+        if (fEl) fEl.value = val;
+        var btns = document.querySelectorAll(".flow-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-flow") === val);
+        }
+      }
+
+      function syncWeekdayButtons() {
+        var btns = document.querySelectorAll("#weekdayToggles .wd-toggle");
+        for (var i = 0; i < btns.length; i++) {
+          var wd = parseInt(btns[i].getAttribute("data-wd"), 10);
+          btns[i].classList.toggle("active", selectedCustomDays.indexOf(wd) !== -1);
+        }
+      }
+
+      function renderAll() {
+        try {
+          var titleEl = byId("appTitleDisplay");
+          if (titleEl) titleEl.textContent = state.settings.appTitle;
+          document.title = state.settings.appTitle;
+          renderSummary();
+          renderNotesBadge();
+          renderHoje();
+          renderAllTasks();
+          renderShopping();
+          renderTeocratico();
+          renderCycle();
+        } catch (err) {
+          var bar = byId("errorBanner"), txt = byId("errorBannerText");
+          if (bar && txt) {
+            txt.textContent = "Erro ao renderizar: " + String(err && err.message ? err.message : err);
+            bar.classList.remove("hidden");
+          }
+        }
+      }
+
+      /* Abertura de modais */
+      function openTaskModal(id) {
+        var form = byId("formTask");
+        if (form) form.reset();
+        var t = id ? state.tasks.find(function (x) { return x.id === id; }) : null;
+        if (t) {
+          byId("modalTaskTitle").textContent = "Editar Tarefa";
+          byId("taskId").value = t.id;
+          byId("taskTitle").value = t.title;
+          byId("taskNote").value = t.note || "";
+          byId("taskDate").value = t.date;
+          byId("taskTime").value = t.time || "";
+          byId("taskCategory").value = t.category || "Pessoal";
+          byId("taskPriority").value = t.priority || "media";
+          byId("taskStatus").value = t.status || "Pendente";
+          byId("taskRepeat").value = t.repeat || "none";
+          selectedCustomDays = Array.isArray(t.customDays) ? t.customDays.slice() : [];
+        } else {
+          byId("modalTaskTitle").textContent = "Nova Tarefa";
+          byId("taskId").value = "";
+          byId("taskDate").value = todayISO();
+          byId("taskCategory").value = "Pessoal";
+          byId("taskPriority").value = "media";
+          byId("taskStatus").value = "Pendente";
+          byId("taskRepeat").value = "none";
+          selectedCustomDays = [parseLocalISO(todayISO()).getDay()];
+        }
+        byId("customDaysWrap").classList.toggle("hidden", byId("taskRepeat").value !== "custom");
+        syncWeekdayButtons();
+        openModal("modalTask");
+      }
+
+      function openHoursModal(id) {
+        byId("formHours").reset();
+        var l = id ? state.ministryHours.find(function (x) { return x.id === id; }) : null;
+        if (l) {
+          byId("modalHoursTitle").textContent = "Editar Horas";
+          byId("hoursId").value = l.id;
+          byId("hoursDate").value = l.date;
+          byId("hoursH").value = Math.floor(l.minutes / 60);
+          byId("hoursM").value = l.minutes % 60;
+          byId("hoursNote").value = l.note || "";
+        } else {
+          byId("modalHoursTitle").textContent = "Registrar Horas";
+          byId("hoursId").value = "";
+          byId("hoursDate").value = todayISO();
+          byId("hoursH").value = 1;
+          byId("hoursM").value = 0;
+        }
+        openModal("modalHours");
+      }
+
+      function openScheduleModal(id, presetDay) {
+        byId("formSchedule").reset();
+        var s = id ? state.weeklySchedule.find(function (x) { return x.id === id; }) : null;
+        if (s) {
+          byId("modalScheduleTitle").textContent = "Editar Atividade";
+          byId("schedId").value = s.id;
+          byId("schedDay").value = s.day;
+          byId("schedTime").value = s.time || "";
+          byId("schedText").value = s.text;
+        } else {
+          byId("modalScheduleTitle").textContent = "Atividade da Semana";
+          byId("schedId").value = "";
+          byId("schedDay").value = presetDay || "sab";
+          byId("schedTime").value = "";
+        }
+        openModal("modalSchedule");
+      }
+
+      function openStudyModal(id) {
+        byId("formStudy").reset();
+        var s = id ? state.bibleStudies.find(function (x) { return x.id === id; }) : null;
+        if (s) {
+          byId("modalStudyTitle").textContent = "Editar Estudo";
+          byId("studyId").value = s.id;
+          byId("studyName").value = s.name;
+          byId("studyPub").value = s.pub;
+          byId("studyChapter").value = s.chapter;
+          byId("studyPage").value = s.page || "";
+          byId("studyNote").value = s.note || "";
+        } else {
+          byId("modalStudyTitle").textContent = "Registrar Estudo";
+          byId("studyId").value = "";
+        }
+        openModal("modalStudy");
+      }
+
+      function openRevisitModal(id) {
+        byId("formRevisit").reset();
+        var r = id ? state.revisits.find(function (x) { return x.id === id; }) : null;
+        if (r) {
+          byId("modalRevisitTitle").textContent = "Editar Revisita";
+          byId("revisitId").value = r.id;
+          byId("revisitName").value = r.name;
+          byId("revisitDate").value = r.date || todayISO();
+          byId("revisitNote").value = r.note;
+        } else {
+          byId("modalRevisitTitle").textContent = "Nova Revisita";
+          byId("revisitId").value = "";
+          byId("revisitDate").value = todayISO();
+        }
+        openModal("modalRevisit");
+      }
+
+      function openTpModal(id) {
+        byId("formTp").reset();
+        var tp = id ? state.publicWitnessing.find(function (x) { return x.id === id; }) : null;
+        if (tp) {
+          byId("modalTpTitle").textContent = "Editar Testemunho Público";
+          byId("tpId").value = tp.id;
+          byId("tpDate").value = tp.date;
+          byId("tpTime").value = tp.time || "";
+          byId("tpPartner").value = tp.partner;
+          byId("tpPlace").value = tp.place || "";
+          byId("tpShowInHoje").checked = tp.showInHoje !== false;
+        } else {
+          byId("modalTpTitle").textContent = "Agendar Testemunho Público";
+          byId("tpId").value = "";
+          byId("tpDate").value = todayISO();
+          byId("tpShowInHoje").checked = true;
+        }
+        openModal("modalTp");
+      }
+
+      function openCycleModal(iso) {
+        var d = iso || todayISO();
+        byId("cycleDate").value = d;
+        var ent = state.cycleLogs[d];
+        setFlowUI(ent && ent.flow ? ent.flow : "Nenhum");
+        selectedSymptoms = ent && Array.isArray(ent.symptoms) ? ent.symptoms.slice() : [];
+        byId("cycleNote").value = ent && ent.note ? ent.note : "";
+        byId("btnDeleteCycleEntry").classList.toggle("hidden", !ent);
+        renderSymptoms();
+        openModal("modalCycle");
+      }
+
+      function openSettingsModal() {
+        byId("setAppTitle").value = state.settings.appTitle;
+        byId("setWeekH").value = Math.floor(state.settings.weeklyGoalMin / 60);
+        byId("setWeekM").value = state.settings.weeklyGoalMin % 60;
+        byId("setMonthH").value = Math.floor(state.settings.monthlyGoalMin / 60);
+        byId("setMonthM").value = state.settings.monthlyGoalMin % 60;
+        byId("setCycleLen").value = state.settings.cycleLength;
+        byId("setPeriodLen").value = state.settings.periodLength;
+        byId("backupFeedback").textContent = "";
+        openModal("modalSettings");
+      }
+
+      /* DELEGAÇÃO GLOBAL DE EVENTOS (registrada ANTES do renderAll) */
+      document.addEventListener("click", function (e) {
+        try {
+          var target = e.target;
+          if (!target) return;
+
+          if (target.classList && target.classList.contains("modal-backdrop") && target.id !== "modalNotes") {
+            target.classList.remove("open");
+            return;
+          }
+
+          var btn = target.closest ? target.closest("[data-action]") : null;
+          if (!btn) return;
+          var action = btn.getAttribute("data-action");
+          var id = btn.getAttribute("data-id") || "";
+
+          switch (action) {
+            case "reload-app":
+              window.location.reload();
+              break;
+            case "close-modal":
+              closeModal(btn.getAttribute("data-modal"));
+              break;
+            case "switch-tab":
+              switchTab(btn.getAttribute("data-tab"));
+              break;
+            case "switch-subtab":
+              switchSubtab(btn.getAttribute("data-subtab"));
+              break;
+            case "switch-teo-tab":
+              switchTeoTab(btn.getAttribute("data-teotab"));
+              break;
+            case "open-settings":
+              openSettingsModal();
+              break;
+            case "undo-last":
+              if (typeof undoFn === "function") {
+                var fn = undoFn;
+                undoFn = null;
+                clearTimeout(toastTimer);
+                byId("toastBar").classList.remove("show");
+                fn();
+                saveState();
+                renderAll();
+                showToast("Ação desfeita!");
+              }
+              break;
+            case "summary-hoje":
+              var sec = byId("homeTodaySection");
+              if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+              break;
+            case "summary-concluidas":
+              switchTab("tarefas");
+              switchSubtab("todas");
+              byId("tasksStatus").value = "Concluídas";
+              renderAllTasks();
+              break;
+            case "summary-atrasadas":
+              switchTab("tarefas");
+              switchSubtab("todas");
+              byId("tasksStatus").value = "Atrasadas";
+              renderAllTasks();
+              break;
+            case "toggle-upcoming":
+              showAllUpcoming = !showAllUpcoming;
+              renderHoje();
+              break;
+            case "open-notes":
+              byId("notesEditorView").classList.add("hidden");
+              byId("notesListView").classList.remove("hidden");
+              renderNotesList();
+              openModal("modalNotes");
+              break;
+            case "new-note":
+              openNoteEditor(null);
+              break;
+            case "open-note":
+              openNoteEditor(id);
+              break;
+            case "save-current-note":
+              clearTimeout(noteAutoSaveTimer);
+              persistActiveNote();
+              showToast("Nota salva!");
+              break;
+            case "back-notes-list":
+              clearTimeout(noteAutoSaveTimer);
+              persistActiveNote();
+              byId("notesEditorView").classList.add("hidden");
+              byId("notesListView").classList.remove("hidden");
+              renderNotesList();
+              break;
+            case "del-note": {
+              var nIdx = state.notes.findIndex(function (n) { return n.id === id; });
+              if (nIdx !== -1) {
+                var nRem = state.notes.splice(nIdx, 1)[0];
+                saveState(); renderNotesList();
+                showToast("Nota excluída", function () { state.notes.splice(nIdx, 0, nRem); });
+              }
+              break;
+            }
+            case "delete-current-note": {
+              if (activeNoteId) {
+                var cIdx = state.notes.findIndex(function (n) { return n.id === activeNoteId; });
+                if (cIdx !== -1) {
+                  var cRem = state.notes.splice(cIdx, 1)[0];
+                  activeNoteId = null;
+                  saveState();
+                  byId("notesEditorView").classList.add("hidden");
+                  byId("notesListView").classList.remove("hidden");
+                  renderNotesList();
+                  showToast("Nota excluída", function () { state.notes.splice(cIdx, 0, cRem); });
+                }
+              }
+              break;
+            }
+            case "clear-task-filters":
+              byId("tasksSearch").value = "";
+              byId("tasksCat").value = "Todas";
+              byId("tasksStatus").value = "Todas";
+              byId("tasksPriority").value = "Todas";
+              renderAllTasks();
+              break;
+            case "open-task-new":
+              openTaskModal(null);
+              break;
+            case "edit-task":
+              openTaskModal(id);
+              break;
+            case "toggle-task": {
+              var tObj = state.tasks.find(function (t) { return t.id === id; });
+              if (tObj) {
+                if (tObj.status === "Concluída") {
+                  tObj.status = "Pendente";
+                } else {
+                  tObj.status = "Concluída";
+                  if (tObj.repeat && tObj.repeat !== "none") {
+                    var nextD = computeNextDate(tObj);
+                    var dup = state.tasks.some(function (x) {
+                      return x.title === tObj.title && x.date === nextD && x.repeat === tObj.repeat;
+                    });
+                    if (!dup) {
+                      state.tasks.push({
+                        id: uid(), title: tObj.title, note: tObj.note, date: nextD,
+                        time: tObj.time, category: tObj.category, priority: tObj.priority,
+                        status: "Pendente", repeat: tObj.repeat,
+                        customDays: Array.isArray(tObj.customDays) ? tObj.customDays.slice() : []
+                      });
+                    }
+                  }
+                }
+                saveState(); renderAll();
+              }
+              break;
+            }
+            case "del-task": {
+              var tIdx = state.tasks.findIndex(function (t) { return t.id === id; });
+              if (tIdx !== -1) {
+                var tRem = state.tasks.splice(tIdx, 1)[0];
+                saveState(); renderAll();
+                showToast("Tarefa excluída", function () { state.tasks.splice(tIdx, 0, tRem); });
+              }
+              break;
+            }
+            case "toggle-weekday": {
+              var wd = parseInt(btn.getAttribute("data-wd"), 10);
+              var wi = selectedCustomDays.indexOf(wd);
+              if (wi === -1) selectedCustomDays.push(wd); else selectedCustomDays.splice(wi, 1);
+              syncWeekdayButtons();
+              break;
+            }
+            case "filter-sector":
+              selectedSectorFilter = btn.getAttribute("data-sector") || "Todos";
+              if (selectedSectorFilter !== "Todos") byId("shopNewSector").value = selectedSectorFilter;
+              renderShopping();
+              break;
+            case "add-catalog-item": {
+              var nm = btn.getAttribute("data-name") || "";
+              var sec = btn.getAttribute("data-sector") || "Outros";
+              var qty = byId("shopQty").value.trim();
+              state.shoppingItems.push({ id: uid(), name: nm, qty: qty, sector: sec, picked: false });
+              byId("shopQty").value = "";
+              saveState(); renderShopping();
+              showToast(nm + " adicionado à lista!");
+              break;
+            }
+            case "add-new-catalog": {
+              var nNm = byId("catalogSearch").value.trim();
+              if (!nNm) { showToast("Digite o nome do item primeiro"); break; }
+              var nSec = byId("shopNewSector").value || "Outros";
+              var nQty = byId("shopQty").value.trim();
+              var ex = state.shoppingCatalog.some(function (c) { return c.name.toLowerCase() === nNm.toLowerCase(); });
+              if (!ex) state.shoppingCatalog.unshift({ name: nNm, sector: nSec });
+              state.shoppingItems.push({ id: uid(), name: nNm, qty: nQty, sector: nSec, picked: false });
+              byId("catalogSearch").value = "";
+              byId("shopQty").value = "";
+              saveState(); renderShopping();
+              showToast(nNm + " adicionado em " + nSec + "!");
+              break;
+            }
+            case "toggle-shop": {
+              var sIt = state.shoppingItems.find(function (i) { return i.id === id; });
+              if (sIt) { sIt.picked = !sIt.picked; saveState(); renderShopping(); }
+              break;
+            }
+            case "del-shop": {
+              var shIdx = state.shoppingItems.findIndex(function (i) { return i.id === id; });
+              if (shIdx !== -1) {
+                var shRem = state.shoppingItems.splice(shIdx, 1)[0];
+                saveState(); renderShopping();
+                showToast("Item removido", function () { state.shoppingItems.splice(shIdx, 0, shRem); });
+              }
+              break;
+            }
+            case "whatsapp-shop": {
+              var pend = state.shoppingItems.filter(function (i) { return !i.picked; });
+              if (!pend.length) { showToast("Nenhum item pendente na lista!"); break; }
+              var lines = ["Lista de Compras — " + state.settings.appTitle, ""];
+              MARKET_SECTORS.forEach(function (sec) {
+                var g = pend.filter(function (i) { return (i.sector || "Outros") === sec; });
+                if (g.length) {
+                  lines.push("• " + sec + ":");
+                  g.forEach(function (i) { lines.push("  - " + i.name + (i.qty ? " (" + i.qty + ")" : "")); });
+                  lines.push("");
+                }
+              });
+              var txtWa = lines.join("\n").trim();
+              try { window.open("https://wa.me/?text=" + encodeURIComponent(txtWa), "_blank", "noopener,noreferrer"); } catch (err) {}
+              openCopyModal("Lista para WhatsApp", "Se o WhatsApp não abriu, copie o texto abaixo e cole na conversa.", txtWa);
+              break;
+            }
+            case "finish-shop": {
+              var pickedCount = state.shoppingItems.filter(function (i) { return i.picked; }).length;
+              if (!state.shoppingItems.length) { showToast("Adicione itens antes de finalizar"); break; }
+              var ok = true;
+              try { ok = window.confirm("Concluir a tarefa de Compras e limpar os itens já pegos?"); } catch (err) { ok = true; }
+              if (!ok) break;
+              var today = todayISO();
+              var buySummary = "Compra finalizada (" + (pickedCount || state.shoppingItems.length) + " item(ns))";
+              var pendTask = state.tasks.find(function (t) { return t.category === "Compras" && t.status !== "Concluída"; });
+              if (pendTask) {
+                pendTask.status = "Concluída";
+                pendTask.note = (pendTask.note ? pendTask.note + "\n" : "") + buySummary;
+              } else {
+                state.tasks.push({
+                  id: uid(), title: "Compras", note: buySummary, date: today,
+                  time: "", category: "Compras", priority: "media",
+                  status: "Concluída", repeat: "none", customDays: []
+                });
+              }
+              state.shoppingItems = state.shoppingItems.filter(function (i) { return !i.picked; });
+              saveState(); renderAll();
+              showToast("Compra concluída!");
+              break;
+            }
+            case "open-hours-new": openHoursModal(null); break;
+            case "edit-hour": openHoursModal(id); break;
+            case "del-hour": {
+              var hIdx = state.ministryHours.findIndex(function (l) { return l.id === id; });
+              if (hIdx !== -1) {
+                var hRem = state.ministryHours.splice(hIdx, 1)[0];
+                saveState(); renderTeocratico();
+                showToast("Registro excluído", function () { state.ministryHours.splice(hIdx, 0, hRem); });
+              }
+              break;
+            }
+            case "hours-month-prev": {
+              var hp1 = selectedHoursMonth.split("-").map(Number);
+              selectedHoursMonth = monthISO(new Date(hp1[0], hp1[1] - 2, 1));
+              renderTeocratico();
+              break;
+            }
+            case "hours-month-next": {
+              var hp2 = selectedHoursMonth.split("-").map(Number);
+              selectedHoursMonth = monthISO(new Date(hp2[0], hp2[1], 1));
+              renderTeocratico();
+              break;
+            }
+            case "copy-report": {
+              var mp = selectedHoursMonth.split("-").map(Number);
+              var mName = new Date(mp[0], mp[1] - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+              var mMin = state.ministryHours.filter(function (l) { return l.date.slice(0, 7) === selectedHoursMonth; })
+                .reduce(function (s, l) { return s + (l.minutes || 0); }, 0);
+              var repTxt = "Relatório — " + mName.charAt(0).toUpperCase() + mName.slice(1) + "\n" +
+                "Total de horas: " + formatMin(mMin) + "\n" +
+                "Estudos bíblicos ativos: " + state.bibleStudies.length;
+              copyTextSafe(repTxt, "Relatório do Mês", "Pronto para colar em uma mensagem.");
+              break;
+            }
+            case "open-sched-new": openScheduleModal(null, "sab"); break;
+            case "open-sched-day": openScheduleModal(null, btn.getAttribute("data-day")); break;
+            case "edit-sched": openScheduleModal(id, null); break;
+            case "del-sched": {
+              var sIdx = state.weeklySchedule.findIndex(function (s) { return s.id === id; });
+              if (sIdx !== -1) {
+                var sRem = state.weeklySchedule.splice(sIdx, 1)[0];
+                saveState(); renderTeocratico();
+                showToast("Atividade excluída", function () { state.weeklySchedule.splice(sIdx, 0, sRem); });
+              }
+              break;
+            }
+            case "open-study-new": openStudyModal(null); break;
+            case "edit-study": openStudyModal(id); break;
+            case "del-study": {
+              var stIdx = state.bibleStudies.findIndex(function (s) { return s.id === id; });
+              if (stIdx !== -1) {
+                var stRem = state.bibleStudies.splice(stIdx, 1)[0];
+                saveState(); renderTeocratico();
+                showToast("Estudo excluído", function () { state.bibleStudies.splice(stIdx, 0, stRem); });
+              }
+              break;
+            }
+            case "open-revisit-new": openRevisitModal(null); break;
+            case "edit-revisit": openRevisitModal(id); break;
+            case "del-revisit": {
+              var rIdx = state.revisits.findIndex(function (r) { return r.id === id; });
+              if (rIdx !== -1) {
+                var rRem = state.revisits.splice(rIdx, 1)[0];
+                saveState(); renderTeocratico();
+                showToast("Revisita excluída", function () { state.revisits.splice(rIdx, 0, rRem); });
+              }
+              break;
+            }
+            case "open-tp-new": openTpModal(null); break;
+            case "edit-tp": openTpModal(id); break;
+            case "del-tp": {
+              var tpIdx = state.publicWitnessing.findIndex(function (t) { return t.id === id; });
+              if (tpIdx !== -1) {
+                var tpRem = state.publicWitnessing.splice(tpIdx, 1)[0];
+                saveState(); renderAll();
+                showToast("Testemunho público excluído", function () { state.publicWitnessing.splice(tpIdx, 0, tpRem); });
+              }
+              break;
+            }
+            case "toggle-privacy":
+              state.settings.hideCycle = !state.settings.hideCycle;
+              saveState(); renderCycle();
+              break;
+            case "open-cycle-today": openCycleModal(todayISO()); break;
+            case "open-cycle-date": openCycleModal(btn.getAttribute("data-date")); break;
+            case "cycle-month-prev": {
+              var cp1 = selectedCycleMonth.split("-").map(Number);
+              selectedCycleMonth = monthISO(new Date(cp1[0], cp1[1] - 2, 1));
+              renderCycle();
+              break;
+            }
+            case "cycle-month-next": {
+              var cp2 = selectedCycleMonth.split("-").map(Number);
+              selectedCycleMonth = monthISO(new Date(cp2[0], cp2[1], 1));
+              renderCycle();
+              break;
+            }
+            case "cycle-month-today":
+              selectedCycleMonth = monthISO(new Date());
+              renderCycle();
+              break;
+            case "set-flow":
+              setFlowUI(btn.getAttribute("data-flow") || "Nenhum");
+              break;
+            case "toggle-symptom": {
+              var sym = btn.getAttribute("data-sym") || "";
+              var si = selectedSymptoms.indexOf(sym);
+              if (si === -1) selectedSymptoms.push(sym); else selectedSymptoms.splice(si, 1);
+              renderSymptoms();
+              break;
+            }
+            case "delete-cycle-entry": {
+              var cd = byId("cycleDate").value;
+              if (cd && state.cycleLogs[cd]) {
+                var oldC = Object.assign({}, state.cycleLogs[cd]);
+                delete state.cycleLogs[cd];
+                saveState(); closeModal("modalCycle"); renderCycle();
+                showToast("Registro do dia removido", function () { state.cycleLogs[cd] = oldC; });
+              }
+              break;
+            }
+            case "copy-modal-area": {
+              var area = byId("modalCopyArea");
+              if (area) {
+                try {
+                  area.select();
+                  document.execCommand("copy");
+                  showToast("Texto copiado!");
+                } catch (err) {
+                  showToast("Selecione e copie manualmente");
+                }
+              }
+              break;
+            }
+            case "download-backup": {
+              try {
+                var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "backup-minha-rotina-" + todayISO() + ".json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                showToast("Backup baixado!");
+              } catch (err) {
+                openCopyModal("Backup (texto)", "Não foi possível baixar o arquivo aqui. Copie o texto abaixo.", JSON.stringify(state, null, 2));
+              }
+              break;
+            }
+            case "copy-backup":
+              copyTextSafe(JSON.stringify(state), "Backup (texto)", "Guarde este texto em local seguro (ex.: WhatsApp ou Drive).");
+              break;
+            case "restore-backup": {
+              var fb = byId("backupFeedback");
+              var rawJson = byId("backupTextArea").value.trim();
+              if (!rawJson) {
+                if (fb) { fb.style.color = "var(--danger)"; fb.textContent = "Selecione um arquivo .json ou cole o texto do backup."; }
+                break;
+              }
+              try {
+                var parsed = JSON.parse(rawJson);
+                if (!parsed || typeof parsed !== "object" || (!parsed.settings && !Array.isArray(parsed.tasks))) {
+                  throw new Error("Formato inválido");
+                }
+                var conf = true;
+                try { conf = window.confirm("Substituir todos os dados atuais pelo backup selecionado?"); } catch (err) { conf = true; }
+                if (!conf) break;
+                state = normalizeState(parsed);
+                saveState();
+                byId("backupTextArea").value = "";
+                if (fb) { fb.style.color = "var(--success)"; fb.textContent = "Backup restaurado com sucesso!"; }
+                renderAll();
+                showToast("Backup restaurado!");
+              } catch (err) {
+                if (fb) { fb.style.color = "var(--danger)"; fb.textContent = "Backup inválido. Verifique se o JSON está completo."; }
+              }
+              break;
+            }
+          }
+        } catch (err) {
+          showToast("Erro: " + String(err && err.message ? err.message : err));
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        try {
+          var id = e.target && e.target.id;
+          if (!id) return;
+          if (id === "tasksSearch") renderAllTasks();
+          else if (id === "catalogSearch") renderShopping();
+          else if (id === "revisitSearch") renderTeocratico();
+          else if (id === "notesSearch") renderNotesList();
+          else if (id === "noteTitleInput" || id === "noteContentInput") {
+            var s = byId("noteSavedStatus");
+            if (s) s.textContent = "Salvando...";
+            clearTimeout(noteAutoSaveTimer);
+            noteAutoSaveTimer = setTimeout(persistActiveNote, 400);
+          }
+        } catch (err) {}
+      });
+
+      document.addEventListener("change", function (e) {
+        try {
+          var id = e.target && e.target.id;
+          if (!id) return;
+          if (id === "tasksCat" || id === "tasksStatus" || id === "tasksPriority") {
+            renderAllTasks();
+          } else if (id === "taskRepeat") {
+            byId("customDaysWrap").classList.toggle("hidden", e.target.value !== "custom");
+          } else if (id === "cycleDate") {
+            var d = e.target.value;
+            var ent = state.cycleLogs[d];
+            setFlowUI(ent && ent.flow ? ent.flow : "Nenhum");
+            selectedSymptoms = ent && Array.isArray(ent.symptoms) ? ent.symptoms.slice() : [];
+            byId("cycleNote").value = ent && ent.note ? ent.note : "";
+            byId("btnDeleteCycleEntry").classList.toggle("hidden", !ent);
+            renderSymptoms();
+          } else if (id === "backupFileInput") {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              byId("backupTextArea").value = String(ev.target.result || "");
+              var fb = byId("backupFeedback");
+              if (fb) { fb.style.color = "var(--success)"; fb.textContent = 'Arquivo carregado! Toque em "Restaurar backup".'; }
+            };
+            reader.readAsText(file);
+          }
+        } catch (err) {}
+      });
+
+      document.addEventListener("submit", function (e) {
+        try {
+          var id = e.target && e.target.id;
+          if (!id) return;
+          e.preventDefault();
+
+          if (id === "formTask") {
+            var tid = byId("taskId").value;
+            var repeat = byId("taskRepeat").value;
+            if (repeat === "custom" && !selectedCustomDays.length) {
+              showToast("Escolha pelo menos um dia da semana");
+              return;
+            }
+            var tObj = {
+              id: tid || uid(),
+              title: byId("taskTitle").value.trim(),
+              note: byId("taskNote").value.trim(),
+              date: byId("taskDate").value,
+              time: byId("taskTime").value,
+              category: byId("taskCategory").value,
+              priority: byId("taskPriority").value,
+              status: byId("taskStatus").value,
+              repeat: repeat,
+              customDays: repeat === "custom" ? selectedCustomDays.slice() : []
+            };
+            if (tid) {
+              var ti = state.tasks.findIndex(function (x) { return x.id === tid; });
+              if (ti !== -1) state.tasks[ti] = tObj;
+            } else {
+              state.tasks.push(tObj);
+            }
+            saveState(); closeModal("modalTask"); renderAll(); showToast("Tarefa salva!");
+          } else if (id === "formHours") {
+            var hid = byId("hoursId").value;
+            var h = parseInt(byId("hoursH").value, 10) || 0;
+            var m = parseInt(byId("hoursM").value, 10) || 0;
+            var tot = h * 60 + m;
+            if (tot <= 0) { showToast("Informe pelo menos 1 minuto"); return; }
+            var hObj = { id: hid || uid(), date: byId("hoursDate").value, minutes: tot, note: byId("hoursNote").value.trim() };
+            if (hid) {
+              var hi = state.ministryHours.findIndex(function (x) { return x.id === hid; });
+              if (hi !== -1) state.ministryHours[hi] = hObj;
+            } else {
+              state.ministryHours.push(hObj);
+            }
+            selectedHoursMonth = hObj.date.slice(0, 7);
+            saveState(); closeModal("modalHours"); renderTeocratico(); showToast("Horas salvas!");
+          } else if (id === "formSchedule") {
+            var sid = byId("schedId").value;
+            var sObj = { id: sid || uid(), day: byId("schedDay").value, time: byId("schedTime").value, text: byId("schedText").value.trim() };
+            if (sid) {
+              var si = state.weeklySchedule.findIndex(function (x) { return x.id === sid; });
+              if (si !== -1) state.weeklySchedule[si] = sObj;
+            } else {
+              state.weeklySchedule.push(sObj);
+            }
+            saveState(); closeModal("modalSchedule"); renderTeocratico(); showToast("Programação salva!");
+          } else if (id === "formStudy") {
+            var stid = byId("studyId").value;
+            var stObj = {
+              id: stid || uid(),
+              name: byId("studyName").value.trim(),
+              pub: byId("studyPub").value.trim(),
+              chapter: byId("studyChapter").value.trim(),
+              page: byId("studyPage").value.trim(),
+              note: byId("studyNote").value.trim()
+            };
+            if (stid) {
+              var sti = state.bibleStudies.findIndex(function (x) { return x.id === stid; });
+              if (sti !== -1) state.bibleStudies[sti] = stObj;
+            } else {
+              state.bibleStudies.push(stObj);
+            }
+            saveState(); closeModal("modalStudy"); renderTeocratico(); showToast("Estudo salvo!");
+          } else if (id === "formRevisit") {
+            var rid = byId("revisitId").value;
+            var rObj = { id: rid || uid(), name: byId("revisitName").value.trim(), date: byId("revisitDate").value, note: byId("revisitNote").value.trim() };
+            if (rid) {
+              var ri = state.revisits.findIndex(function (x) { return x.id === rid; });
+              if (ri !== -1) state.revisits[ri] = rObj;
+            } else {
+              state.revisits.push(rObj);
+            }
+            saveState(); closeModal("modalRevisit"); renderTeocratico(); showToast("Revisita salva!");
+          } else if (id === "formTp") {
+            var tpid = byId("tpId").value;
+            var tpObj = {
+              id: tpid || uid(),
+              date: byId("tpDate").value,
+              time: byId("tpTime").value,
+              partner: byId("tpPartner").value.trim(),
+              place: byId("tpPlace").value.trim(),
+              showInHoje: byId("tpShowInHoje").checked
+            };
+            if (tpid) {
+              var tpi = state.publicWitnessing.findIndex(function (x) { return x.id === tpid; });
+              if (tpi !== -1) state.publicWitnessing[tpi] = tpObj;
+            } else {
+              state.publicWitnessing.push(tpObj);
+            }
+            saveState(); closeModal("modalTp"); renderAll(); showToast("Testemunho público salvo!");
+          } else if (id === "formCycle") {
+            var cd = byId("cycleDate").value;
+            var flow = byId("cycleFlow").value;
+            var note = byId("cycleNote").value.trim();
+            if (flow === "Nenhum" && !selectedSymptoms.length && !note) {
+              delete state.cycleLogs[cd];
+            } else {
+              state.cycleLogs[cd] = { flow: flow, symptoms: selectedSymptoms.slice(), note: note };
+            }
+            selectedCycleMonth = cd.slice(0, 7);
+            saveState(); closeModal("modalCycle"); renderCycle(); showToast("Registro salvo!");
+          } else if (id === "formSettings") {
+            state.settings.appTitle = byId("setAppTitle").value.trim() || "Minha Rotina";
+            state.settings.weeklyGoalMin = Math.max(1, (parseInt(byId("setWeekH").value, 10) || 0) * 60 + (parseInt(byId("setWeekM").value, 10) || 0));
+            state.settings.monthlyGoalMin = Math.max(1, (parseInt(byId("setMonthH").value, 10) || 0) * 60 + (parseInt(byId("setMonthM").value, 10) || 0));
+            state.settings.cycleLength = Math.min(60, Math.max(15, parseInt(byId("setCycleLen").value, 10) || 28));
+            state.settings.periodLength = Math.min(15, Math.max(1, parseInt(byId("setPeriodLen").value, 10) || 5));
+            saveState(); closeModal("modalSettings"); renderAll(); showToast("Configurações salvas!");
+          }
+        } catch (err) {
+          showToast("Erro ao salvar: " + String(err && err.message ? err.message : err));
+        }
+      });
+
+      /* Inicialização segura após registro dos listeners */
+      try {
+        initSectorSelect();
+        renderAll();
+      } catch (err) {
+        var bar = byId("errorBanner"), txt = byId("errorBannerText");
+        if (bar && txt) {
+          txt.textContent = "Erro na inicialização: " + String(err && err.message ? err.message : err);
+          bar.classList.remove("hidden");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
